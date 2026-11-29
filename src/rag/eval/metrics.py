@@ -1,8 +1,9 @@
-"""Information retrieval evaluation metrics (Recall@K, MRR, NDCG, Hit Rate)."""
+"""Information retrieval evaluation metrics (Recall@K, MRR, NDCG, MAP, Bootstrap CI)."""
 
 from __future__ import annotations
 
 import math
+import random
 from statistics import mean
 
 
@@ -30,6 +31,19 @@ def precision_at_k(ranked_ids: list[str], relevant_ids: set[str], k: int) -> flo
         return 0.0
     hits = sum(1 for cid in top if cid in relevant_ids)
     return hits / len(top)
+
+
+def average_precision_at_k(ranked_ids: list[str], relevant_ids: set[str], k: int = 10) -> float:
+    """Average Precision@K across all relevant documents found within top K."""
+    if not relevant_ids or k <= 0:
+        return 0.0
+    hits = 0
+    prec_sum = 0.0
+    for rank, cid in enumerate(ranked_ids[:k], start=1):
+        if cid in relevant_ids:
+            hits += 1
+            prec_sum += hits / rank
+    return prec_sum / len(relevant_ids)
 
 
 def reciprocal_rank_at_k(ranked_ids: list[str], relevant_ids: set[str], k: int = 10) -> float:
@@ -64,7 +78,9 @@ def ndcg_at_k(
             dcg += (2.0**rel - 1.0) / math.log2(rank + 1)
 
     ideal_rels = sorted((float(r) for r in relevance_grades.values() if r > 0), reverse=True)[:k]
-    idcg = sum((2.0**rel - 1.0) / math.log2(rank + 1) for rank, rel in enumerate(ideal_rels, start=1))
+    idcg = sum(
+        (2.0**rel - 1.0) / math.log2(rank + 1) for rank, rel in enumerate(ideal_rels, start=1)
+    )
     if idcg <= 0.0:
         return 0.0
     return dcg / idcg
@@ -84,6 +100,46 @@ def percentile(values: list[float], pct: float) -> float:
         return ordered[lo]
     frac = pos - lo
     return ordered[lo] * (1.0 - frac) + ordered[hi] * frac
+
+
+def bootstrap_ci(
+    values: list[float],
+    n_resamples: int = 400,
+    seed: int = 42,
+) -> tuple[float, float]:
+    """Return 95% bootstrap confidence interval (low, high) for the sample mean."""
+    if not values:
+        return 0.0, 0.0
+    if len(values) == 1:
+        v = round(values[0], 4)
+        return v, v
+    rng = random.Random(seed)
+    n = len(values)
+    means = sorted(mean(values[rng.randrange(n)] for _ in range(n)) for _ in range(n_resamples))
+    lo = percentile(means, 2.5)
+    hi = percentile(means, 97.5)
+    return round(lo, 4), round(hi, 4)
+
+
+def win_tie_loss(
+    baseline_ranks: list[int | None],
+    candidate_ranks: list[int | None],
+    cutoff: int = 11,
+) -> dict[str, int]:
+    """Count wins, ties, and losses comparing candidate rank vs. baseline rank."""
+    wins = 0
+    ties = 0
+    losses = 0
+    for b_rank, c_rank in zip(baseline_ranks, candidate_ranks):
+        b_eff = b_rank if b_rank is not None else cutoff
+        c_eff = c_rank if c_rank is not None else cutoff
+        if c_eff < b_eff:
+            wins += 1
+        elif c_eff > b_eff:
+            losses += 1
+        else:
+            ties += 1
+    return {"wins": wins, "ties": ties, "losses": losses}
 
 
 def aggregate_query_metrics(per_query: list[dict[str, float]]) -> dict[str, float]:

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import math
+import os
 import pickle
 import re
+import tempfile
 import threading
 from pathlib import Path
 from typing import Any
@@ -12,14 +14,6 @@ from typing import Any
 from rank_bm25 import BM25Okapi
 
 from rag.models import DocumentChunk
-
-
-class _SmoothedBM25Okapi(BM25Okapi):
-    """BM25Okapi with Lucene-style strictly positive IDF smoothing for small/skewed corpora."""
-
-    def _calc_idf(self, nd: dict[str, int]) -> None:
-        for word, freq in nd.items():
-            self.idf[word] = math.log(1.0 + (self.corpus_size - freq + 0.5) / (freq + 0.5))
 
 _STOPWORDS = frozenset(
     {
@@ -67,14 +61,19 @@ _STOPWORDS = frozenset(
 
 _RAW_TOKEN_RE = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._:/-]*[a-zA-Z0-9]|[a-zA-Z0-9]+")
 _SUB_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_QUOTED_PHRASE_RE = re.compile(r'"([^"]{2,80})"')
+
+
+class _SmoothedBM25Okapi(BM25Okapi):
+    """BM25Okapi with Lucene-style strictly positive IDF smoothing for small/skewed corpora."""
+
+    def _calc_idf(self, nd: dict[str, int]) -> None:
+        for word, freq in nd.items():
+            self.idf[word] = math.log(1.0 + (self.corpus_size - freq + 0.5) / (freq + 0.5))
 
 
 def tokenize(text: str) -> list[str]:
-    """Tokenize text preserving technical identifiers AND expanding sub-tokens.
-
-    For example, 'hnsw.ef_search' emits ['hnsw.ef_search', 'hnsw', 'ef', 'search']
-    so exact config flags get strong IDF boosts while partial matches still work.
-    """
+    """Tokenize text preserving technical identifiers AND expanding sub-tokens."""
     tokens: list[str] = []
     for raw in _RAW_TOKEN_RE.findall(text.lower()):
         cleaned = raw.strip("._:/-")
@@ -88,11 +87,20 @@ def tokenize(text: str) -> list[str]:
     return tokens
 
 
-def _matches_filters(metadata: dict[str, Any], filters: dict[str, Any] | None) -> bool:
+def matches_filters(metadata: dict[str, Any], filters: dict[str, Any] | None) -> bool:
+    """Evaluate exact, case-insensitive string, or list-membership metadata filters."""
     if not filters:
         return True
     for key, expected in filters.items():
-        if metadata.get(key) != expected:
+        actual = metadata.get(key)
+        if isinstance(expected, (list, tuple, set)):
+            expected_norm = {str(v).lower() for v in expected}
+            if actual is None or str(actual).lower() not in expected_norm:
+                return False
+        elif isinstance(expected, str) and isinstance(actual, str):
+            if actual.lower() != expected.lower():
+                return False
+        elif actual != expected:
             return False
     return True
 
@@ -100,8 +108,19 @@ def _matches_filters(metadata: dict[str, Any], filters: dict[str, Any] | None) -
 class BM25Index:
     """Thread-safe persistent BM25Okapi index over DocumentChunk objects."""
 
-    def __init__(self, persist_path: Path | None = None) -> None:
+    def __init__(
+        self,
+        persist_path: Path | None = None,
+        k1: float = 1.5,
+        b: float = 0.75,
+        title_boost: int = 2,
+        section_boost: int = 2,
+    ) -> None:
         self.persist_path = persist_path
+        self.k1 = k1
+        self.b = b
+        self.title_boost = title_boost
+        self.section_boost = section_boost
         self._lock = threading.RLock()
         self._chunks: list[DocumentChunk] = []
         self._chunk_by_id: dict[str, int] = {}
@@ -117,12 +136,21 @@ class BM25Index:
     def document_count(self) -> int:
         return len({c.doc_id for c in self._chunks})
 
+    def _chunk_tokens(self, chunk: DocumentChunk) -> list[str]:
+        tokens = tokenize(chunk.title) * self.title_boost
+        if chunk.section:
+            tokens.extend(tokenize(chunk.section) * self.section_boost)
+        tokens.extend(tokenize(chunk.content))
+        return tokens
+
     def _rebuild(self) -> None:
         self._chunk_by_id = {c.chunk_id: i for i, c in enumerate(self._chunks)}
-        self._tokenized_corpus = [
-            tokenize(f"{c.title} {c.section} {c.content}") for c in self._chunks
-        ]
-        self._bm25 = _SmoothedBM25Okapi(self._tokenized_corpus) if self._tokenized_corpus else None
+        self._tokenized_corpus = [self._chunk_tokens(c) for c in self._chunks]
+        self._bm25 = (
+            _SmoothedBM25Okapi(self._tokenized_corpus, k1=self.k1, b=self.b)
+            if self._tokenized_corpus
+            else None
+        )
 
     def upsert(self, chunks: list[DocumentChunk]) -> None:
         """Insert or update chunks in the BM25 index."""
@@ -159,6 +187,17 @@ class BM25Index:
             if self.persist_path and self.persist_path.exists():
                 self.persist_path.unlink()
 
+    def get_doc_hashes(self) -> dict[str, str]:
+        """Return mapping of doc_id -> stored content_sha256."""
+        with self._lock:
+            hashes: dict[str, str] = {}
+            for c in self._chunks:
+                if c.doc_id not in hashes:
+                    h = c.metadata.get("content_sha256")
+                    if isinstance(h, str):
+                        hashes[c.doc_id] = h
+            return hashes
+
     def list_documents(self) -> list[dict[str, Any]]:
         """Summarize indexed documents with chunk counts."""
         with self._lock:
@@ -184,6 +223,48 @@ class BM25Index:
             matching.sort(key=lambda c: c.chunk_index)
             return matching
 
+    def get_neighbor_chunks(
+        self,
+        doc_id: str,
+        chunk_index: int,
+        window: int = 1,
+    ) -> list[DocumentChunk]:
+        """Return adjacent chunks from the same document within +/- window."""
+        with self._lock:
+            neighbors = [
+                c
+                for c in self._chunks
+                if c.doc_id == doc_id
+                and abs(c.chunk_index - chunk_index) <= window
+                and c.chunk_index != chunk_index
+            ]
+            neighbors.sort(key=lambda c: c.chunk_index)
+            return neighbors
+
+    def get_categories(self) -> dict[str, int]:
+        """Return document counts grouped by category."""
+        with self._lock:
+            seen_docs: dict[str, str] = {}
+            for c in self._chunks:
+                if c.doc_id not in seen_docs:
+                    seen_docs[c.doc_id] = str(c.metadata.get("category", "general"))
+            counts: dict[str, int] = {}
+            for cat in seen_docs.values():
+                counts[cat] = counts.get(cat, 0) + 1
+            return dict(sorted(counts.items()))
+
+    def get_stats(self) -> dict[str, Any]:
+        """Return sparse corpus diagnostics (vocab size, avg length, total tokens)."""
+        with self._lock:
+            vocab = len(self._bm25.idf) if self._bm25 else 0
+            total_tokens = sum(len(doc) for doc in self._tokenized_corpus)
+            avg_len = round(total_tokens / len(self._tokenized_corpus), 1) if self._chunks else 0.0
+            return {
+                "vocab_size": vocab,
+                "total_tokens": total_tokens,
+                "avg_chunk_tokens": avg_len,
+            }
+
     def search(
         self,
         query: str,
@@ -197,40 +278,54 @@ class BM25Index:
             q_tokens = tokenize(query)
             if not q_tokens:
                 return []
-            scores = self._bm25.get_scores(q_tokens)
-            ranked_indices = sorted(
-                range(len(scores)),
-                key=lambda idx: float(scores[idx]),
-                reverse=True,
-            )
-            results: list[tuple[DocumentChunk, float]] = []
-            for idx in ranked_indices:
-                score = float(scores[idx])
+
+            quoted_phrases = [p.lower() for p in _QUOTED_PHRASE_RE.findall(query)]
+            raw_scores = self._bm25.get_scores(q_tokens)
+            boosted_scores: list[tuple[int, float]] = []
+            for idx, base in enumerate(raw_scores):
+                score = float(base)
                 if score <= 0.0:
                     continue
                 chunk = self._chunks[idx]
-                if not _matches_filters(chunk.metadata, filters):
+                if not matches_filters(chunk.metadata, filters):
                     continue
-                results.append((chunk, score))
-                if len(results) >= top_k:
-                    break
-            return results
+                if quoted_phrases:
+                    haystack = f"{chunk.title} {chunk.section} {chunk.content}".lower()
+                    phrase_hits = sum(1 for phrase in quoted_phrases if phrase in haystack)
+                    if phrase_hits > 0:
+                        score *= 1.0 + 0.35 * phrase_hits
+                boosted_scores.append((idx, score))
+
+            boosted_scores.sort(key=lambda item: (-item[1], self._chunks[item[0]].chunk_id))
+            return [(self._chunks[idx], score) for idx, score in boosted_scores[:top_k]]
 
     def save(self) -> None:
-        """Persist chunks to disk if persist_path is configured."""
+        """Persist chunks atomically to disk if persist_path is configured."""
         if not self.persist_path:
             return
         self.persist_path.parent.mkdir(parents=True, exist_ok=True)
-        payload = [c.model_dump() for c in self._chunks]
-        with self.persist_path.open("wb") as fh:
-            pickle.dump(payload, fh)
+        payload = {"version": 2, "chunks": [c.model_dump() for c in self._chunks]}
+        fd, tmp_name = tempfile.mkstemp(
+            dir=str(self.persist_path.parent),
+            prefix=".bm25_",
+            suffix=".tmp",
+        )
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                pickle.dump(payload, fh)
+            os.replace(tmp_name, self.persist_path)
+        except Exception:
+            if os.path.exists(tmp_name):
+                os.unlink(tmp_name)
+            raise
 
     def load(self) -> None:
-        """Load chunks from disk and rebuild BM25 tables."""
+        """Load chunks from disk (supporting v1 list or v2 dict payloads) and rebuild BM25."""
         if not self.persist_path or not self.persist_path.exists():
             return
         with self._lock:
             with self.persist_path.open("rb") as fh:
                 payload = pickle.load(fh)
-            self._chunks = [DocumentChunk.model_validate(item) for item in payload]
+            raw_chunks = payload["chunks"] if isinstance(payload, dict) else payload
+            self._chunks = [DocumentChunk.model_validate(item) for item in raw_chunks]
             self._rebuild()

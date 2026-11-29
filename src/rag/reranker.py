@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import Protocol
 
 from rag.fusion import FusedCandidate
@@ -19,6 +20,12 @@ class Reranker(Protocol):
     ) -> list[ScoredChunk]: ...
 
 
+def sigmoid_probability(logit: float) -> float:
+    """Map raw Cross-Encoder logit into a calibrated [0, 1] confidence probability."""
+    clamped = max(-30.0, min(30.0, logit))
+    return round(1.0 / (1.0 + math.exp(-clamped)), 4)
+
+
 def _to_scored_chunk(
     candidate: FusedCandidate,
     final_rank: int,
@@ -26,6 +33,7 @@ def _to_scored_chunk(
     rerank_score: float | None = None,
 ) -> ScoredChunk:
     delta = (candidate.fusion_rank - final_rank) if rerank_score is not None else None
+    rerank_prob = sigmoid_probability(rerank_score) if rerank_score is not None else None
     return ScoredChunk(
         chunk_id=candidate.chunk.chunk_id,
         doc_id=candidate.chunk.doc_id,
@@ -42,6 +50,7 @@ def _to_scored_chunk(
         fusion_rank=candidate.fusion_rank,
         fusion_score=candidate.fusion_score,
         rerank_score=rerank_score,
+        rerank_prob=rerank_prob,
         rank_delta=delta,
     )
 
@@ -81,8 +90,7 @@ class CrossEncoderReranker:
         raw_scores = model.predict(pairs, show_progress_bar=False)
         scored_pairs = sorted(
             zip(candidates, [float(s) for s in raw_scores]),
-            key=lambda item: item[1],
-            reverse=True,
+            key=lambda item: (-item[1], item[0].chunk.chunk_id),
         )[:top_k]
 
         return [
@@ -110,11 +118,13 @@ class LexicalOverlapReranker:
         q_terms = set(query.lower().split())
         scored: list[tuple[FusedCandidate, float]] = []
         for cand in candidates:
-            text_terms = set(f"{cand.chunk.title} {cand.chunk.section} {cand.chunk.content}".lower().split())
+            text_terms = set(
+                f"{cand.chunk.title} {cand.chunk.section} {cand.chunk.content}".lower().split()
+            )
             overlap = len(q_terms & text_terms) / max(1, len(q_terms))
             score = overlap + 0.1 * cand.fusion_score
             scored.append((cand, score))
-        scored.sort(key=lambda item: item[1], reverse=True)
+        scored.sort(key=lambda item: (-item[1], item[0].chunk.chunk_id))
         return [
             _to_scored_chunk(cand, final_rank=idx, score=sc, rerank_score=sc)
             for idx, (cand, sc) in enumerate(scored[:top_k], start=1)

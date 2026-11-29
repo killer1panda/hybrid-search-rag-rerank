@@ -31,3 +31,6 @@ CREATE INDEX IF NOT EXISTS idx_document_chunks_metadata_gin
 
 CREATE INDEX IF NOT EXISTS idx_document_chunks_doc_id
     ON document_chunks (doc_id);
+
+CREATE INDEX IF NOT EXISTS idx_document_chunks_category
+    ON document_chunks ((metadata->>'category'));

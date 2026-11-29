@@ -68,11 +68,11 @@ def fuse_results(
     ordered = sorted(
         candidates.values(),
         key=lambda item: (
-            item.fusion_score,
-            item.dense_score or 0.0,
-            item.bm25_score or 0.0,
+            -item.fusion_score,
+            -(item.dense_score or 0.0),
+            -(item.bm25_score or 0.0),
+            item.chunk.chunk_id,
         ),
-        reverse=True,
     )[:top_k]
 
     for idx, item in enumerate(ordered, start=1):

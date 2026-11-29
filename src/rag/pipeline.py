@@ -7,13 +7,14 @@ from pathlib import Path
 from typing import Any
 
 from rag.bm25_index import BM25Index
-from rag.chunking import chunk_document, load_markdown_corpus, slugify
+from rag.chunking import chunk_document, compute_content_hash, load_corpus_directory, slugify
 from rag.config import Settings, get_settings
 from rag.embeddings import Embedder, SentenceTransformerEmbedder
 from rag.fusion import FusedCandidate, fuse_results
-from rag.generator import GroundedAnswerGenerator, build_citations
+from rag.generator import GroundedAnswerGenerator, assemble_context, build_citations
 from rag.models import (
     CompareResponse,
+    DeleteDocumentResponse,
     DocumentChunk,
     DocumentInput,
     IngestResponse,
@@ -34,10 +35,13 @@ def create_vector_store(settings: Settings) -> VectorStore:
         return PgVectorStore(
             database_url=settings.database_url,
             embedding_dim=settings.embedding_dim,
+            ef_search=settings.pgvector_ef_search,
+            iterative_scan=settings.pgvector_iterative_scan,
         )
     return ChromaVectorStore(
         persist_dir=settings.chroma_persist_dir,
         collection_name=settings.collection_name,
+        embedding_dim=settings.embedding_dim,
     )
 
 
@@ -60,7 +64,11 @@ class HybridRAGPipeline:
         )
         self.vector_store: VectorStore = vector_store or create_vector_store(self.settings)
         self.bm25_index: BM25Index = bm25_index or BM25Index(
-            persist_path=self.settings.bm25_index_path
+            persist_path=self.settings.bm25_index_path,
+            k1=self.settings.bm25_k1,
+            b=self.settings.bm25_b,
+            title_boost=self.settings.bm25_title_boost,
+            section_boost=self.settings.bm25_section_boost,
         )
         self.reranker: Reranker = reranker or CrossEncoderReranker(
             model_name=self.settings.cross_encoder_model
@@ -69,28 +77,50 @@ class HybridRAGPipeline:
             api_key=self.settings.openai_api_key,
             base_url=self.settings.openai_base_url,
             model=self.settings.llm_model,
+            abstention_threshold=self.settings.rerank_abstention_threshold,
         )
 
     def ingest_documents(
         self,
         documents: list[DocumentInput],
         replace_existing: bool = True,
+        skip_unchanged: bool = True,
+        chunk_size: int | None = None,
+        chunk_overlap: int | None = None,
     ) -> IngestResponse:
-        """Chunk, embed, and index documents into both BM25 and the vector store."""
+        """Chunk, embed in batches, and index documents into both BM25 and the vector store."""
         t0 = time.perf_counter()
-        resolved_ids = [doc.doc_id or slugify(doc.title) for doc in documents]
+        existing_hashes = self.bm25_index.get_doc_hashes() if skip_unchanged else {}
+        resolved_ids: list[str] = []
+        docs_to_index: list[DocumentInput] = []
+        skipped = 0
 
-        if replace_existing and resolved_ids:
-            self.bm25_index.delete_by_doc_ids(resolved_ids)
-            self.vector_store.delete_by_doc_ids(resolved_ids)
+        for doc in documents:
+            doc_id = doc.doc_id or slugify(doc.title)
+            resolved_ids.append(doc_id)
+            doc_hash = compute_content_hash(doc)
+            if skip_unchanged and existing_hashes.get(doc_id) == doc_hash:
+                skipped += 1
+                continue
+            docs_to_index.append(doc.model_copy(update={"doc_id": doc_id}))
+
+        ids_to_replace = [d.doc_id for d in docs_to_index if d.doc_id]
+        if replace_existing and ids_to_replace:
+            self.bm25_index.delete_by_doc_ids(ids_to_replace)
+            self.vector_store.delete_by_doc_ids(ids_to_replace)
+
+        effective_size = chunk_size or self.settings.chunk_size
+        effective_overlap = (
+            chunk_overlap if chunk_overlap is not None else self.settings.chunk_overlap
+        )
 
         all_chunks: list[DocumentChunk] = []
-        for doc in documents:
+        for doc in docs_to_index:
             all_chunks.extend(
                 chunk_document(
                     doc,
-                    chunk_size=self.settings.chunk_size,
-                    chunk_overlap=self.settings.chunk_overlap,
+                    chunk_size=effective_size,
+                    chunk_overlap=effective_overlap,
                 )
             )
 
@@ -99,24 +129,39 @@ class HybridRAGPipeline:
                 f"{c.title} — {c.section}\n{c.content}" if c.section else f"{c.title}\n{c.content}"
                 for c in all_chunks
             ]
-            embeddings = self.embedder.embed_documents(texts)
+            embeddings: list[list[float]] = []
+            for start in range(0, len(texts), 32):
+                embeddings.extend(self.embedder.embed_documents(texts[start : start + 32]))
             self.vector_store.upsert(all_chunks, embeddings)
             self.bm25_index.upsert(all_chunks)
 
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         return IngestResponse(
-            documents_processed=len(documents),
+            documents_processed=len(docs_to_index),
+            documents_skipped=skipped,
             chunks_indexed=len(all_chunks),
             doc_ids=resolved_ids,
             elapsed_ms=elapsed_ms,
         )
 
     def ingest_directory(self, corpus_dir: Path, clear_first: bool = False) -> IngestResponse:
-        """Load and ingest all markdown files in a corpus directory."""
+        """Load and ingest all .md/.txt/.json files in a corpus directory."""
         if clear_first:
             self.clear()
-        docs = load_markdown_corpus(corpus_dir)
-        return self.ingest_documents(docs, replace_existing=not clear_first)
+        docs = load_corpus_directory(corpus_dir)
+        return self.ingest_documents(
+            docs,
+            replace_existing=not clear_first,
+            skip_unchanged=not clear_first,
+        )
+
+    def delete_document(self, doc_id: str) -> DeleteDocumentResponse | None:
+        """Remove a document and all of its chunks from both BM25 and the vector store."""
+        removed = self.bm25_index.delete_by_doc_ids([doc_id])
+        if removed == 0:
+            return None
+        self.vector_store.delete_by_doc_ids([doc_id])
+        return DeleteDocumentResponse(doc_id=doc_id, chunks_removed=removed)
 
     def clear(self) -> None:
         """Clear both sparse and dense indexes."""
@@ -124,19 +169,28 @@ class HybridRAGPipeline:
         self.vector_store.clear()
 
     def stats(self) -> dict[str, Any]:
-        """Return index counts and runtime configuration."""
+        """Return index counts, sync status, sparse vocab stats, and runtime configuration."""
+        bm25_count = len(self.bm25_index)
+        vec_count = self.vector_store.count()
+        bm25_stats = self.bm25_index.get_stats()
         return {
             "vector_backend": self.settings.vector_backend,
-            "indexed_chunks": len(self.bm25_index),
-            "vector_chunks": self.vector_store.count(),
+            "indexed_chunks": bm25_count,
+            "vector_chunks": vec_count,
             "indexed_documents": self.bm25_index.document_count,
+            "index_in_sync": bm25_count == vec_count,
             "embedding_model": self.settings.embedding_model,
             "cross_encoder_model": self.settings.cross_encoder_model,
+            **bm25_stats,
         }
 
     def list_documents(self) -> list[dict[str, Any]]:
         """List currently indexed documents."""
         return self.bm25_index.list_documents()
+
+    def get_categories(self) -> dict[str, int]:
+        """Return category document counts."""
+        return self.bm25_index.get_categories()
 
     def get_document(self, doc_id: str) -> dict[str, Any] | None:
         """Return metadata and ordered chunks for a single indexed document."""
@@ -152,6 +206,46 @@ class HybridRAGPipeline:
             "chunk_count": len(chunks),
             "chunks": [c.model_dump() for c in chunks],
         }
+
+    def _postprocess_results(
+        self,
+        results: list[ScoredChunk],
+        request: SearchRequest,
+    ) -> list[ScoredChunk]:
+        if request.expand_neighbors and results:
+            expanded: list[ScoredChunk] = []
+            seen_ids: set[str] = set()
+            for item in results:
+                if item.chunk_id not in seen_ids:
+                    expanded.append(item)
+                    seen_ids.add(item.chunk_id)
+                chunk_idx = int(item.metadata.get("chunk_index", 0))
+                for neighbor in self.bm25_index.get_neighbor_chunks(item.doc_id, chunk_idx, window=1):
+                    if neighbor.chunk_id not in seen_ids:
+                        seen_ids.add(neighbor.chunk_id)
+                        expanded.append(
+                            ScoredChunk(
+                                chunk_id=neighbor.chunk_id,
+                                doc_id=neighbor.doc_id,
+                                title=neighbor.title,
+                                section=neighbor.section,
+                                content=neighbor.content,
+                                metadata=neighbor.metadata,
+                                score=round(item.score * 0.9, 4),
+                                rank=len(expanded) + 1,
+                            )
+                        )
+            results = expanded
+
+        if request.deduplicate or request.max_chunks_per_doc is not None:
+            results = assemble_context(
+                results,
+                deduplicate=request.deduplicate,
+                dedup_threshold=self.settings.dedup_threshold,
+                max_chunks_per_doc=request.max_chunks_per_doc or self.settings.max_chunks_per_doc,
+                max_context_chars=self.settings.max_context_chars * 4,
+            )
+        return results[: request.top_k]
 
     def _run_retrievers(
         self,
@@ -199,10 +293,11 @@ class HybridRAGPipeline:
         rerank_ms = 0.0
         results: list[ScoredChunk] = []
         total_candidates = 0
+        post_cap = max(request.top_k, request.top_k * 2)
 
         if request.mode == RetrievalMode.BM25:
             total_candidates = len(bm25_results)
-            for idx, (chunk, score) in enumerate(bm25_results[: request.top_k], start=1):
+            for idx, (chunk, score) in enumerate(bm25_results[:post_cap], start=1):
                 cand = FusedCandidate(
                     chunk=chunk,
                     fusion_score=score,
@@ -214,7 +309,7 @@ class HybridRAGPipeline:
 
         elif request.mode == RetrievalMode.DENSE:
             total_candidates = len(dense_results)
-            for idx, (chunk, score) in enumerate(dense_results[: request.top_k], start=1):
+            for idx, (chunk, score) in enumerate(dense_results[:post_cap], start=1):
                 cand = FusedCandidate(
                     chunk=chunk,
                     fusion_score=score,
@@ -226,6 +321,7 @@ class HybridRAGPipeline:
 
         else:
             t_f = time.perf_counter()
+            rerank_pool = request.rerank_top_n or max(request.top_k, request.candidate_k)
             fused = fuse_results(
                 bm25_results=bm25_results,
                 dense_results=dense_results,
@@ -233,7 +329,7 @@ class HybridRAGPipeline:
                 rrf_k=request.rrf_k,
                 bm25_weight=request.bm25_weight,
                 dense_weight=request.dense_weight,
-                top_k=max(request.top_k, request.candidate_k),
+                top_k=rerank_pool,
             )
             fusion_ms = round((time.perf_counter() - t_f) * 1000.0, 2)
             total_candidates = len(fused)
@@ -241,17 +337,18 @@ class HybridRAGPipeline:
             if request.mode == RetrievalMode.HYBRID:
                 results = [
                     _to_scored_chunk(cand, final_rank=idx, score=cand.fusion_score)
-                    for idx, cand in enumerate(fused[: request.top_k], start=1)
+                    for idx, cand in enumerate(fused[:post_cap], start=1)
                 ]
             else:
                 t_r = time.perf_counter()
                 results = self.reranker.rerank(
                     query=request.query,
                     candidates=fused,
-                    top_k=request.top_k,
+                    top_k=post_cap,
                 )
                 rerank_ms = round((time.perf_counter() - t_r) * 1000.0, 2)
 
+        results = self._postprocess_results(results, request)
         total_ms = round((time.perf_counter() - t_total) * 1000.0, 2)
         return SearchResponse(
             query=request.query,
@@ -274,6 +371,7 @@ class HybridRAGPipeline:
         bm25_results, dense_results, bm25_ms, dense_ms = self._run_retrievers(request)
 
         t_f = time.perf_counter()
+        rerank_pool = request.rerank_top_n or max(request.top_k, request.candidate_k)
         fused = fuse_results(
             bm25_results=bm25_results,
             dense_results=dense_results,
@@ -281,22 +379,25 @@ class HybridRAGPipeline:
             rrf_k=request.rrf_k,
             bm25_weight=request.bm25_weight,
             dense_weight=request.dense_weight,
-            top_k=max(request.top_k, request.candidate_k),
+            top_k=rerank_pool,
         )
         fusion_ms = round((time.perf_counter() - t_f) * 1000.0, 2)
 
-        before = [
+        before_raw = [
             _to_scored_chunk(cand, final_rank=idx, score=cand.fusion_score)
-            for idx, cand in enumerate(fused[: request.top_k], start=1)
+            for idx, cand in enumerate(fused[: max(request.top_k, request.top_k * 2)], start=1)
         ]
 
         t_r = time.perf_counter()
-        after = self.reranker.rerank(
+        after_raw = self.reranker.rerank(
             query=request.query,
             candidates=fused,
-            top_k=request.top_k,
+            top_k=max(request.top_k, request.top_k * 2),
         )
         rerank_ms = round((time.perf_counter() - t_r) * 1000.0, 2)
+
+        before = self._postprocess_results(before_raw, request)
+        after = self._postprocess_results(after_raw, request)
 
         promoted = [c.chunk_id for c in after if (c.rank_delta or 0) > 0]
         total_ms = round((time.perf_counter() - t_total) * 1000.0, 2)
@@ -320,6 +421,8 @@ class HybridRAGPipeline:
         query: str,
         top_k: int = 4,
         mode: RetrievalMode = RetrievalMode.HYBRID_RERANK,
+        deduplicate: bool = True,
+        expand_neighbors: bool = False,
         filters: dict[str, Any] | None = None,
     ) -> RagAnswerResponse:
         """Retrieve relevant context and generate a grounded answer with citations."""
@@ -329,11 +432,23 @@ class HybridRAGPipeline:
                 mode=mode,
                 top_k=top_k,
                 candidate_k=max(self.settings.candidate_top_k, top_k * 4),
+                deduplicate=deduplicate,
+                expand_neighbors=expand_neighbors,
                 filters=filters,
             )
         )
+        assembled = assemble_context(
+            search_resp.results,
+            deduplicate=deduplicate,
+            dedup_threshold=self.settings.dedup_threshold,
+            max_chunks_per_doc=self.settings.max_chunks_per_doc,
+            max_context_chars=self.settings.max_context_chars,
+        )
+
         t_gen = time.perf_counter()
-        answer_text, backend_label = self.generator.generate(query, search_resp.results)
+        answer_text, backend_label, abstained, verified, ctx_preview = self.generator.generate(
+            query, assembled
+        )
         gen_ms = round((time.perf_counter() - t_gen) * 1000.0, 2)
 
         timings = search_resp.timings.model_copy(
@@ -346,7 +461,10 @@ class HybridRAGPipeline:
             query=query,
             answer=answer_text,
             generator_backend=backend_label,
-            citations=build_citations(search_resp.results),
-            retrieved_chunks=search_resp.results,
+            abstained=abstained,
+            verified_citations=verified,
+            context_preview=ctx_preview,
+            citations=build_citations(assembled),
+            retrieved_chunks=assembled,
             timings=timings,
         )

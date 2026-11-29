@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "timestamp_utc": "2026-11-29T18:55:13.448674+00:00",
+    "timestamp_utc": "2026-11-29T19:58:30.376772+00:00",
     "num_documents": 24,
     "num_chunks": 85,
     "num_queries": 36,
@@ -18,42 +18,98 @@
       "recall@3": 0.9583,
       "recall@5": 0.9583,
       "recall@10": 0.9722,
+      "precision@1": 0.9722,
+      "precision@3": 0.3565,
+      "precision@5": 0.2194,
       "hit_rate@1": 0.9722,
+      "hit_rate@3": 0.9722,
       "hit_rate@5": 0.9722,
+      "hit_rate@10": 0.9722,
       "mrr@10": 0.9722,
-      "ndcg@10": 0.9642,
-      "p50_latency_ms": 0.27,
-      "p95_latency_ms": 0.38,
+      "map@10": 0.9537,
+      "ndcg@10": 0.9605,
+      "mean_latency_ms": 2.84,
+      "p50_latency_ms": 1.13,
+      "p95_latency_ms": 6.23,
+      "p99_latency_ms": 35.02,
+      "bootstrap_ci_95": {
+        "recall@1": [
+          0.8333,
+          0.9861
+        ],
+        "mrr@10": [
+          0.9167,
+          1.0
+        ]
+      },
+      "missed_at_5": [
+        {
+          "query_id": "q06",
+          "category": "semantic",
+          "query": "How do you merge lexical and vector rankings when their raw similarity scores live on incompatible scales?",
+          "expected": [
+            "hybrid-search-fusion::chunk_001"
+          ],
+          "got_top5": [
+            "observability-tracing::chunk_003",
+            "llm-guardrails::chunk_002",
+            "pgvector-indexing::chunk_001",
+            "observability-tracing::chunk_001",
+            "postgres-vacuum-maintenance::chunk_002"
+          ]
+        }
+      ],
       "category_breakdown": {
         "lexical": {
           "recall@1": 0.9167,
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3889,
+          "precision@5": 0.2333,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 1.0
+          "map@10": 1.0,
+          "ndcg@10": 1.0,
+          "num_queries": 6
         },
         "precision_distractor": {
           "recall@1": 0.9643,
           "recall@3": 0.9643,
           "recall@5": 0.9643,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 0.9938
+          "map@10": 0.9762,
+          "ndcg@10": 0.9946,
+          "num_queries": 14
         },
         "semantic": {
           "recall@1": 0.875,
           "recall@3": 0.9375,
           "recall@5": 0.9375,
           "recall@10": 0.9375,
+          "precision@1": 0.9375,
+          "precision@3": 0.3646,
+          "precision@5": 0.2313,
           "hit_rate@1": 0.9375,
+          "hit_rate@3": 0.9375,
           "hit_rate@5": 0.9375,
+          "hit_rate@10": 0.9375,
           "mrr@10": 0.9375,
-          "ndcg@10": 0.9248
+          "map@10": 0.9167,
+          "ndcg@10": 0.9158,
+          "num_queries": 16
         }
       }
     },
@@ -62,86 +118,282 @@
       "recall@3": 0.9722,
       "recall@5": 0.9722,
       "recall@10": 0.9861,
+      "precision@1": 0.8056,
+      "precision@3": 0.3519,
+      "precision@5": 0.2111,
       "hit_rate@1": 0.8056,
+      "hit_rate@3": 1.0,
       "hit_rate@5": 1.0,
+      "hit_rate@10": 1.0,
       "mrr@10": 0.8935,
+      "map@10": 0.879,
       "ndcg@10": 0.9062,
-      "p50_latency_ms": 14.59,
-      "p95_latency_ms": 24.6,
+      "mean_latency_ms": 91.48,
+      "p50_latency_ms": 35.94,
+      "p95_latency_ms": 330.98,
+      "p99_latency_ms": 918.86,
+      "bootstrap_ci_95": {
+        "recall@1": [
+          0.6385,
+          0.9028
+        ],
+        "mrr@10": [
+          0.8241,
+          0.9584
+        ]
+      },
+      "missed_at_5": [],
       "category_breakdown": {
         "lexical": {
           "recall@1": 0.8333,
           "recall@3": 0.9167,
           "recall@5": 0.9167,
           "recall@10": 0.9167,
+          "precision@1": 0.8333,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.8333,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.9167,
-          "ndcg@10": 0.9202
+          "map@10": 0.875,
+          "ndcg@10": 0.9202,
+          "num_queries": 6
         },
         "precision_distractor": {
           "recall@1": 0.8214,
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.8571,
+          "precision@3": 0.3571,
+          "precision@5": 0.2143,
           "hit_rate@1": 0.8571,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.9286,
-          "ndcg@10": 0.9447
+          "map@10": 0.9167,
+          "ndcg@10": 0.9447,
+          "num_queries": 14
         },
         "semantic": {
           "recall@1": 0.7188,
           "recall@3": 0.9688,
           "recall@5": 0.9688,
           "recall@10": 1.0,
+          "precision@1": 0.75,
+          "precision@3": 0.3542,
+          "precision@5": 0.2125,
           "hit_rate@1": 0.75,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.8542,
-          "ndcg@10": 0.8673
+          "map@10": 0.8475,
+          "ndcg@10": 0.8673,
+          "num_queries": 16
         }
       }
     },
     "hybrid_rrf": {
-      "recall@1": 0.8611,
-      "recall@3": 0.9444,
+      "recall@1": 0.8333,
+      "recall@3": 0.9306,
       "recall@5": 0.9583,
       "recall@10": 0.9722,
-      "hit_rate@1": 0.9167,
+      "precision@1": 0.8889,
+      "precision@3": 0.3333,
+      "precision@5": 0.2111,
+      "hit_rate@1": 0.8889,
+      "hit_rate@3": 0.9722,
       "hit_rate@5": 0.9722,
-      "mrr@10": 0.9444,
-      "ndcg@10": 0.9336,
-      "p50_latency_ms": 13.55,
-      "p95_latency_ms": 18.59,
+      "hit_rate@10": 0.9722,
+      "mrr@10": 0.9306,
+      "map@10": 0.9067,
+      "ndcg@10": 0.9274,
+      "mean_latency_ms": 215.12,
+      "p50_latency_ms": 57.64,
+      "p95_latency_ms": 458.61,
+      "p99_latency_ms": 3226.95,
+      "bootstrap_ci_95": {
+        "recall@1": [
+          0.708,
+          0.9306
+        ],
+        "mrr@10": [
+          0.8472,
+          0.9861
+        ]
+      },
+      "missed_at_5": [
+        {
+          "query_id": "q06",
+          "category": "semantic",
+          "query": "How do you merge lexical and vector rankings when their raw similarity scores live on incompatible scales?",
+          "expected": [
+            "hybrid-search-fusion::chunk_001"
+          ],
+          "got_top5": [
+            "llm-guardrails::chunk_002",
+            "hybrid-search-fusion::chunk_000",
+            "observability-tracing::chunk_003",
+            "hybrid-search-fusion::chunk_002",
+            "observability-tracing::chunk_001"
+          ]
+        }
+      ],
       "category_breakdown": {
         "lexical": {
           "recall@1": 0.9167,
           "recall@3": 0.9167,
           "recall@5": 0.9167,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 0.9863
+          "map@10": 0.9405,
+          "ndcg@10": 0.9863,
+          "num_queries": 6
         },
         "precision_distractor": {
-          "recall@1": 0.8929,
+          "recall@1": 0.8214,
           "recall@3": 0.9643,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "hit_rate@1": 0.9286,
+          "precision@1": 0.8571,
+          "precision@3": 0.3333,
+          "precision@5": 0.2143,
+          "hit_rate@1": 0.8571,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
-          "mrr@10": 0.9643,
-          "ndcg@10": 0.9697
+          "hit_rate@10": 1.0,
+          "mrr@10": 0.9286,
+          "map@10": 0.9107,
+          "ndcg@10": 0.9433,
+          "num_queries": 14
         },
         "semantic": {
           "recall@1": 0.8125,
-          "recall@3": 0.9375,
+          "recall@3": 0.9062,
           "recall@5": 0.9375,
           "recall@10": 0.9375,
+          "precision@1": 0.875,
+          "precision@3": 0.3333,
+          "precision@5": 0.2125,
           "hit_rate@1": 0.875,
+          "hit_rate@3": 0.9375,
           "hit_rate@5": 0.9375,
+          "hit_rate@10": 0.9375,
           "mrr@10": 0.9062,
-          "ndcg@10": 0.8823
+          "map@10": 0.8906,
+          "ndcg@10": 0.8914,
+          "num_queries": 16
+        }
+      }
+    },
+    "hybrid_weighted": {
+      "recall@1": 0.9167,
+      "recall@3": 0.9444,
+      "recall@5": 0.9722,
+      "recall@10": 1.0,
+      "precision@1": 0.9722,
+      "precision@3": 0.3426,
+      "precision@5": 0.2167,
+      "hit_rate@1": 0.9722,
+      "hit_rate@3": 0.9722,
+      "hit_rate@5": 0.9722,
+      "hit_rate@10": 1.0,
+      "mrr@10": 0.9757,
+      "map@10": 0.9572,
+      "ndcg@10": 0.9682,
+      "mean_latency_ms": 36.79,
+      "p50_latency_ms": 33.68,
+      "p95_latency_ms": 52.88,
+      "p99_latency_ms": 60.14,
+      "bootstrap_ci_95": {
+        "recall@1": [
+          0.8333,
+          0.9861
+        ],
+        "mrr@10": [
+          0.9271,
+          1.0
+        ]
+      },
+      "missed_at_5": [
+        {
+          "query_id": "q06",
+          "category": "semantic",
+          "query": "How do you merge lexical and vector rankings when their raw similarity scores live on incompatible scales?",
+          "expected": [
+            "hybrid-search-fusion::chunk_001"
+          ],
+          "got_top5": [
+            "llm-guardrails::chunk_002",
+            "observability-tracing::chunk_003",
+            "hybrid-search-fusion::chunk_002",
+            "hybrid-search-fusion::chunk_000",
+            "observability-tracing::chunk_001"
+          ]
+        }
+      ],
+      "category_breakdown": {
+        "lexical": {
+          "recall@1": 0.9167,
+          "recall@3": 0.9167,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2333,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 0.9583,
+          "ndcg@10": 0.9908,
+          "num_queries": 6
+        },
+        "precision_distractor": {
+          "recall@1": 0.9643,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3571,
+          "precision@5": 0.2143,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 0.9881,
+          "ndcg@10": 0.9974,
+          "num_queries": 14
+        },
+        "semantic": {
+          "recall@1": 0.875,
+          "recall@3": 0.9062,
+          "recall@5": 0.9375,
+          "recall@10": 1.0,
+          "precision@1": 0.9375,
+          "precision@3": 0.3333,
+          "precision@5": 0.2125,
+          "hit_rate@1": 0.9375,
+          "hit_rate@3": 0.9375,
+          "hit_rate@5": 0.9375,
+          "hit_rate@10": 1.0,
+          "mrr@10": 0.9453,
+          "map@10": 0.9297,
+          "ndcg@10": 0.9342,
+          "num_queries": 16
         }
       }
     },
@@ -150,53 +402,99 @@
       "recall@3": 0.9861,
       "recall@5": 1.0,
       "recall@10": 1.0,
+      "precision@1": 0.9722,
+      "precision@3": 0.3611,
+      "precision@5": 0.2222,
       "hit_rate@1": 0.9722,
+      "hit_rate@3": 1.0,
       "hit_rate@5": 1.0,
+      "hit_rate@10": 1.0,
       "mrr@10": 0.9861,
+      "map@10": 0.9745,
       "ndcg@10": 0.9816,
-      "p50_latency_ms": 156.68,
-      "p95_latency_ms": 289.82,
+      "mean_latency_ms": 1092.33,
+      "p50_latency_ms": 658.95,
+      "p95_latency_ms": 2618.44,
+      "p99_latency_ms": 7953.04,
+      "bootstrap_ci_95": {
+        "recall@1": [
+          0.8333,
+          0.9861
+        ],
+        "mrr@10": [
+          0.9583,
+          1.0
+        ]
+      },
+      "missed_at_5": [],
       "category_breakdown": {
         "lexical": {
           "recall@1": 0.9167,
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3889,
+          "precision@5": 0.2333,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 1.0
+          "map@10": 1.0,
+          "ndcg@10": 1.0,
+          "num_queries": 6
         },
         "precision_distractor": {
           "recall@1": 0.9643,
           "recall@3": 0.9643,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2143,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 0.9961
+          "map@10": 0.9821,
+          "ndcg@10": 0.9961,
+          "num_queries": 14
         },
         "semantic": {
           "recall@1": 0.875,
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.9375,
+          "precision@3": 0.375,
+          "precision@5": 0.225,
           "hit_rate@1": 0.9375,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.9688,
-          "ndcg@10": 0.962
+          "map@10": 0.9583,
+          "ndcg@10": 0.962,
+          "num_queries": 16
         }
       }
     }
   },
   "reranker_delta_vs_hybrid": {
-    "recall@1": 0.0556,
-    "recall@3": 0.0417,
+    "recall@1": 0.0834,
+    "recall@3": 0.0555,
     "recall@5": 0.0417,
     "recall@10": 0.0278,
-    "mrr@10": 0.0417,
-    "ndcg@10": 0.048
+    "mrr@10": 0.0555,
+    "map@10": 0.0678,
+    "ndcg@10": 0.0542
+  },
+  "win_tie_loss_vs_hybrid": {
+    "wins": 4,
+    "ties": 32,
+    "losses": 0
   },
   "rank_transitions": [
     {
@@ -211,6 +509,14 @@
       "query_id": "q24",
       "category": "precision_distractor",
       "query": "Which metric scores graded relevance across every position in top K rather than only the first match?",
+      "before_rank": 2,
+      "after_rank": 1,
+      "rank_improvement": 1
+    },
+    {
+      "query_id": "q26",
+      "category": "precision_distractor",
+      "query": "Why does inserting 50,000 embeddings in one Postgres transaction bloat HNSW pages?",
       "before_rank": 2,
       "after_rank": 1,
       "rank_improvement": 1
@@ -236,8 +542,8 @@
         "top5_chunks": [
           "pgvector-indexing::chunk_003",
           "hybrid-search-fusion::chunk_001",
-          "pgvector-indexing::chunk_001",
           "observability-tracing::chunk_001",
+          "pgvector-indexing::chunk_001",
           "postgres-vacuum-maintenance::chunk_001"
         ],
         "first_relevant_rank": 1,
@@ -246,12 +552,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 1.43
+        "latency_ms": 48.3
       },
       {
         "query_id": "q02",
@@ -265,7 +577,7 @@
           "postgres-vacuum-maintenance::chunk_001",
           "postgres-vacuum-maintenance::chunk_002",
           "pgvector-indexing::chunk_003",
-          "postgres-pooling::chunk_003"
+          "pgvector-indexing::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -273,12 +585,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.33
+        "latency_ms": 2.29
       },
       {
         "query_id": "q03",
@@ -291,8 +609,8 @@
           "pgvector-indexing::chunk_004",
           "fastapi-security-checklist::chunk_002",
           "bm25-tokenization::chunk_001",
-          "incident-inc-2041::chunk_000",
-          "hybrid-search-fusion::chunk_000"
+          "hybrid-search-fusion::chunk_000",
+          "incident-inc-2041::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -300,12 +618,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.17
+        "latency_ms": 0.88
       },
       {
         "query_id": "q04",
@@ -318,8 +642,8 @@
           "pgvector-indexing::chunk_001",
           "pgvector-indexing::chunk_000",
           "postgres-vacuum-maintenance::chunk_000",
-          "redis-topology-failover::chunk_002",
-          "postgres-vacuum-maintenance::chunk_002"
+          "postgres-vacuum-maintenance::chunk_002",
+          "redis-topology-failover::chunk_002"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -327,12 +651,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.22
+        "latency_ms": 1.83
       },
       {
         "query_id": "q05",
@@ -354,12 +684,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.35
+        "latency_ms": 0.92
       },
       {
         "query_id": "q06",
@@ -381,12 +717,18 @@
           "recall@3": 0.0,
           "recall@5": 0.0,
           "recall@10": 0.0,
+          "precision@1": 0.0,
+          "precision@3": 0.0,
+          "precision@5": 0.0,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 0.0,
           "hit_rate@5": 0.0,
+          "hit_rate@10": 0.0,
           "mrr@10": 0.0,
+          "map@10": 0.0,
           "ndcg@10": 0.0
         },
-        "latency_ms": 0.37
+        "latency_ms": 1.17
       },
       {
         "query_id": "q07",
@@ -398,10 +740,10 @@
         ],
         "top5_chunks": [
           "release-notes-search::chunk_002",
-          "load-shedding-degradation::chunk_001",
           "observability-tracing::chunk_001",
+          "load-shedding-degradation::chunk_001",
           "kubernetes-cpu-memory::chunk_000",
-          "llm-guardrails::chunk_002"
+          "observability-tracing::chunk_003"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -409,12 +751,18 @@
           "recall@3": 0.5,
           "recall@5": 0.5,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 0.9131
+          "map@10": 0.6667,
+          "ndcg@10": 0.9243
         },
-        "latency_ms": 0.32
+        "latency_ms": 1.19
       },
       {
         "query_id": "q08",
@@ -436,12 +784,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.28
+        "latency_ms": 0.85
       },
       {
         "query_id": "q09",
@@ -455,7 +809,7 @@
           "postgres-vacuum-maintenance::chunk_002",
           "postgres-pooling::chunk_001",
           "fastapi-security-checklist::chunk_001",
-          "adr-014-vector-store::chunk_001"
+          "chunking-strategies::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -463,12 +817,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.25
+        "latency_ms": 0.66
       },
       {
         "query_id": "q10",
@@ -479,10 +839,10 @@
         ],
         "top5_chunks": [
           "fastapi-production::chunk_000",
-          "fastapi-production::chunk_003",
           "fastapi-production::chunk_001",
+          "fastapi-production::chunk_003",
           "distributed-caching::chunk_001",
-          "kubernetes-cpu-memory::chunk_002"
+          "hybrid-search-fusion::chunk_003"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -490,26 +850,32 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.27
+        "latency_ms": 1.3
       },
       {
         "query_id": "q11",
         "category": "semantic",
         "query": "How do we stop Kubernetes readiness checks from timing out while ML weights load on boot?",
         "relevant_chunks": [
-          "fastapi-production::chunk_002",
-          "kubernetes-runbook::chunk_000"
+          "kubernetes-runbook::chunk_000",
+          "fastapi-production::chunk_002"
         ],
         "top5_chunks": [
           "kubernetes-runbook::chunk_000",
-          "fastapi-production::chunk_002",
           "load-shedding-degradation::chunk_001",
-          "hybrid-search-fusion::chunk_000",
+          "fastapi-production::chunk_002",
+          "kubernetes-cpu-memory::chunk_000",
           "kubernetes-cpu-memory::chunk_001"
         ],
         "first_relevant_rank": 1,
@@ -518,12 +884,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 0.7967
+          "map@10": 0.8333,
+          "ndcg@10": 0.6885
         },
-        "latency_ms": 0.28
+        "latency_ms": 0.71
       },
       {
         "query_id": "q12",
@@ -545,12 +917,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.21
+        "latency_ms": 0.74
       },
       {
         "query_id": "q13",
@@ -572,12 +950,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.27
+        "latency_ms": 1.49
       },
       {
         "query_id": "q14",
@@ -590,8 +974,8 @@
           "kubernetes-runbook::chunk_002",
           "auth-security::chunk_001",
           "load-shedding-degradation::chunk_002",
-          "bm25-tokenization::chunk_001",
-          "release-notes-search::chunk_002"
+          "bm25-tokenization::chunk_002",
+          "pgvector-indexing::chunk_004"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -599,12 +983,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.27
+        "latency_ms": 0.75
       },
       {
         "query_id": "q15",
@@ -616,9 +1006,9 @@
         "top5_chunks": [
           "kubernetes-runbook::chunk_003",
           "kubernetes-cpu-memory::chunk_000",
+          "postgres-vacuum-maintenance::chunk_000",
           "observability-tracing::chunk_001",
-          "container-networking-dns::chunk_002",
-          "pgvector-indexing::chunk_004"
+          "container-networking-dns::chunk_002"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -626,25 +1016,31 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.23
+        "latency_ms": 0.93
       },
       {
         "query_id": "q16",
         "category": "semantic",
         "query": "How can we stop hundreds of callers from hammering Postgres simultaneously right as a hot cache entry expires?",
         "relevant_chunks": [
-          "distributed-caching::chunk_002",
-          "distributed-caching::chunk_001"
+          "distributed-caching::chunk_001",
+          "distributed-caching::chunk_002"
         ],
         "top5_chunks": [
           "distributed-caching::chunk_001",
-          "distributed-caching::chunk_002",
           "redis-topology-failover::chunk_002",
+          "distributed-caching::chunk_002",
           "redis-rate-limiting::chunk_001",
           "distributed-caching::chunk_000"
         ],
@@ -654,12 +1050,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 1.0
+          "map@10": 0.8333,
+          "ndcg@10": 0.9639
         },
-        "latency_ms": 0.27
+        "latency_ms": 1.15
       },
       {
         "query_id": "q17",
@@ -681,12 +1083,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.3
+        "latency_ms": 1.11
       },
       {
         "query_id": "q18",
@@ -698,8 +1106,8 @@
         "top5_chunks": [
           "distributed-caching::chunk_003",
           "bm25-tokenization::chunk_002",
+          "chunking-strategies::chunk_002",
           "auth-security::chunk_002",
-          "llm-guardrails::chunk_000",
           "chunking-strategies::chunk_003"
         ],
         "first_relevant_rank": 1,
@@ -708,12 +1116,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.3
+        "latency_ms": 0.95
       },
       {
         "query_id": "q19",
@@ -732,12 +1146,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.5,
+          "precision@5": 0.5,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.17
+        "latency_ms": 0.28
       },
       {
         "query_id": "q20",
@@ -751,7 +1171,7 @@
           "container-networking-dns::chunk_002",
           "embedding-selection::chunk_001",
           "llm-guardrails::chunk_002",
-          "postgres-pooling::chunk_000"
+          "llm-guardrails::chunk_001"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -759,12 +1179,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.43
+        "latency_ms": 2.25
       },
       {
         "query_id": "q21",
@@ -786,12 +1212,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.24
+        "latency_ms": 0.77
       },
       {
         "query_id": "q22",
@@ -804,8 +1236,8 @@
           "chunking-strategies::chunk_001",
           "chunking-strategies::chunk_002",
           "adr-014-vector-store::chunk_002",
-          "fastapi-security-checklist::chunk_001",
-          "chunking-strategies::chunk_003"
+          "chunking-strategies::chunk_003",
+          "fastapi-security-checklist::chunk_001"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -813,12 +1245,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.29
+        "latency_ms": 1.92
       },
       {
         "query_id": "q23",
@@ -830,9 +1268,9 @@
         "top5_chunks": [
           "chunking-strategies::chunk_002",
           "llm-guardrails::chunk_003",
-          "chunking-strategies::chunk_003",
           "auth-security::chunk_000",
-          "postgres-vacuum-maintenance::chunk_001"
+          "chunking-strategies::chunk_003",
+          "redis-rate-limiting::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -840,12 +1278,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.33
+        "latency_ms": 1.89
       },
       {
         "query_id": "q24",
@@ -867,12 +1311,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.3
+        "latency_ms": 4.85
       },
       {
         "query_id": "q25",
@@ -883,10 +1333,10 @@
         ],
         "top5_chunks": [
           "postgres-pooling::chunk_000",
-          "container-networking-dns::chunk_001",
           "llm-guardrails::chunk_003",
+          "container-networking-dns::chunk_001",
           "incident-inc-2041::chunk_003",
-          "adr-014-vector-store::chunk_000"
+          "auth-security::chunk_001"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -894,12 +1344,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.23
+        "latency_ms": 0.83
       },
       {
         "query_id": "q26",
@@ -910,10 +1366,10 @@
         ],
         "top5_chunks": [
           "postgres-pooling::chunk_002",
-          "postgres-pooling::chunk_000",
           "postgres-vacuum-maintenance::chunk_001",
+          "postgres-pooling::chunk_000",
           "postgres-vacuum-maintenance::chunk_000",
-          "pgvector-indexing::chunk_003"
+          "postgres-vacuum-maintenance::chunk_002"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -921,12 +1377,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.24
+        "latency_ms": 0.67
       },
       {
         "query_id": "q27",
@@ -939,8 +1401,8 @@
           "llm-guardrails::chunk_001",
           "llm-guardrails::chunk_003",
           "distributed-caching::chunk_003",
-          "chunking-strategies::chunk_000",
-          "auth-security::chunk_002"
+          "llm-guardrails::chunk_000",
+          "chunking-strategies::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -948,12 +1410,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.24
+        "latency_ms": 0.6
       },
       {
         "query_id": "q28",
@@ -967,7 +1435,7 @@
           "observability-tracing::chunk_003",
           "embedding-selection::chunk_000",
           "hybrid-search-fusion::chunk_003",
-          "observability-tracing::chunk_000"
+          "release-notes-search::chunk_002"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -975,12 +1443,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.26
+        "latency_ms": 0.57
       },
       {
         "query_id": "q29",
@@ -995,7 +1469,7 @@
           "incident-inc-2041::chunk_001",
           "release-notes-search::chunk_001",
           "incident-inc-2041::chunk_002",
-          "release-notes-search::chunk_000"
+          "incident-inc-2041::chunk_003"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -1003,12 +1477,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.28
+        "latency_ms": 0.8
       },
       {
         "query_id": "q30",
@@ -1021,7 +1501,7 @@
           "redis-rate-limiting::chunk_002",
           "distributed-caching::chunk_001",
           "observability-tracing::chunk_002",
-          "load-shedding-degradation::chunk_002",
+          "chunking-strategies::chunk_003",
           "distributed-caching::chunk_000"
         ],
         "first_relevant_rank": 1,
@@ -1030,12 +1510,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.21
+        "latency_ms": 1.33
       },
       {
         "query_id": "q31",
@@ -1048,8 +1534,8 @@
           "redis-rate-limiting::chunk_001",
           "distributed-caching::chunk_000",
           "redis-rate-limiting::chunk_002",
-          "kubernetes-cpu-memory::chunk_001",
-          "redis-rate-limiting::chunk_000"
+          "redis-rate-limiting::chunk_000",
+          "kubernetes-cpu-memory::chunk_001"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -1057,12 +1543,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.28
+        "latency_ms": 1.24
       },
       {
         "query_id": "q32",
@@ -1084,12 +1576,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.25
+        "latency_ms": 3.05
       },
       {
         "query_id": "q33",
@@ -1111,12 +1609,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.19
+        "latency_ms": 0.75
       },
       {
         "query_id": "q34",
@@ -1129,8 +1633,8 @@
           "postgres-vacuum-maintenance::chunk_001",
           "postgres-vacuum-maintenance::chunk_002",
           "pgvector-indexing::chunk_002",
-          "pgvector-indexing::chunk_003",
-          "release-notes-search::chunk_000"
+          "release-notes-search::chunk_000",
+          "pgvector-indexing::chunk_003"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -1138,12 +1642,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.26
+        "latency_ms": 10.37
       },
       {
         "query_id": "q35",
@@ -1154,10 +1664,10 @@
         ],
         "top5_chunks": [
           "kubernetes-cpu-memory::chunk_000",
+          "kubernetes-cpu-memory::chunk_001",
           "observability-tracing::chunk_001",
           "container-networking-dns::chunk_002",
-          "kubernetes-cpu-memory::chunk_001",
-          "kubernetes-runbook::chunk_003"
+          "kubernetes-runbook::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -1165,12 +1675,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.28
+        "latency_ms": 1.59
       },
       {
         "query_id": "q36",
@@ -1183,8 +1699,8 @@
           "load-shedding-degradation::chunk_001",
           "release-notes-search::chunk_002",
           "hybrid-search-fusion::chunk_003",
-          "kubernetes-cpu-memory::chunk_000",
-          "observability-tracing::chunk_001"
+          "embedding-selection::chunk_000",
+          "kubernetes-cpu-memory::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -1192,12 +1708,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 0.33
+        "latency_ms": 1.33
       }
     ],
     "dense": [
@@ -1221,12 +1743,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 215.14
+        "latency_ms": 826.85
       },
       {
         "query_id": "q02",
@@ -1248,12 +1776,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 20.6
+        "latency_ms": 52.95
       },
       {
         "query_id": "q03",
@@ -1275,12 +1809,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 18.82
+        "latency_ms": 55.98
       },
       {
         "query_id": "q04",
@@ -1302,12 +1842,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 16.46
+        "latency_ms": 19.6
       },
       {
         "query_id": "q05",
@@ -1329,12 +1875,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 16.2
+        "latency_ms": 18.73
       },
       {
         "query_id": "q06",
@@ -1356,12 +1908,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.5,
+          "map@10": 0.5,
           "ndcg@10": 0.6309
         },
-        "latency_ms": 21.09
+        "latency_ms": 24.19
       },
       {
         "query_id": "q07",
@@ -1384,12 +1942,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 0.8333,
           "ndcg@10": 0.9639
         },
-        "latency_ms": 29.74
+        "latency_ms": 25.93
       },
       {
         "query_id": "q08",
@@ -1411,12 +1975,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 17.25
+        "latency_ms": 21.17
       },
       {
         "query_id": "q09",
@@ -1438,12 +2008,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 22.89
+        "latency_ms": 968.4
       },
       {
         "query_id": "q10",
@@ -1465,20 +2041,26 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 16.51
+        "latency_ms": 29.4
       },
       {
         "query_id": "q11",
         "category": "semantic",
         "query": "How do we stop Kubernetes readiness checks from timing out while ML weights load on boot?",
         "relevant_chunks": [
-          "fastapi-production::chunk_002",
-          "kubernetes-runbook::chunk_000"
+          "kubernetes-runbook::chunk_000",
+          "fastapi-production::chunk_002"
         ],
         "top5_chunks": [
           "kubernetes-cpu-memory::chunk_000",
@@ -1493,12 +2075,18 @@
           "recall@3": 0.5,
           "recall@5": 0.5,
           "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.5,
+          "map@10": 0.3929,
           "ndcg@10": 0.4492
         },
-        "latency_ms": 16.57
+        "latency_ms": 19.81
       },
       {
         "query_id": "q12",
@@ -1520,12 +2108,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 16.21
+        "latency_ms": 21.4
       },
       {
         "query_id": "q13",
@@ -1547,12 +2141,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 16.32
+        "latency_ms": 25.67
       },
       {
         "query_id": "q14",
@@ -1574,12 +2174,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 16.15
+        "latency_ms": 22.42
       },
       {
         "query_id": "q15",
@@ -1601,20 +2207,26 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 15.94
+        "latency_ms": 28.51
       },
       {
         "query_id": "q16",
         "category": "semantic",
         "query": "How can we stop hundreds of callers from hammering Postgres simultaneously right as a hot cache entry expires?",
         "relevant_chunks": [
-          "distributed-caching::chunk_002",
-          "distributed-caching::chunk_001"
+          "distributed-caching::chunk_001",
+          "distributed-caching::chunk_002"
         ],
         "top5_chunks": [
           "distributed-caching::chunk_002",
@@ -1629,12 +2241,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 0.7967
         },
-        "latency_ms": 15.24
+        "latency_ms": 116.75
       },
       {
         "query_id": "q17",
@@ -1656,12 +2274,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.93
+        "latency_ms": 60.23
       },
       {
         "query_id": "q18",
@@ -1683,12 +2307,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.3333,
+          "map@10": 0.3333,
           "ndcg@10": 0.5
         },
-        "latency_ms": 13.62
+        "latency_ms": 49.12
       },
       {
         "query_id": "q19",
@@ -1710,12 +2340,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.3
+        "latency_ms": 34.71
       },
       {
         "query_id": "q20",
@@ -1737,12 +2373,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.27
+        "latency_ms": 36.41
       },
       {
         "query_id": "q21",
@@ -1764,12 +2406,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 12.7
+        "latency_ms": 26.54
       },
       {
         "query_id": "q22",
@@ -1791,12 +2439,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.02
+        "latency_ms": 33.78
       },
       {
         "query_id": "q23",
@@ -1818,12 +2472,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.08
+        "latency_ms": 44.79
       },
       {
         "query_id": "q24",
@@ -1845,12 +2505,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.5,
+          "map@10": 0.5,
           "ndcg@10": 0.6309
         },
-        "latency_ms": 13.18
+        "latency_ms": 41.07
       },
       {
         "query_id": "q25",
@@ -1872,12 +2538,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.49
+        "latency_ms": 93.95
       },
       {
         "query_id": "q26",
@@ -1899,12 +2571,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.5,
+          "map@10": 0.5,
           "ndcg@10": 0.6309
         },
-        "latency_ms": 13.64
+        "latency_ms": 53.17
       },
       {
         "query_id": "q27",
@@ -1926,12 +2604,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.13
+        "latency_ms": 61.05
       },
       {
         "query_id": "q28",
@@ -1953,12 +2637,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.45
+        "latency_ms": 35.47
       },
       {
         "query_id": "q29",
@@ -1981,12 +2671,18 @@
           "recall@3": 0.5,
           "recall@5": 0.5,
           "recall@10": 0.5,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.5,
+          "map@10": 0.25,
           "ndcg@10": 0.5213
         },
-        "latency_ms": 13.28
+        "latency_ms": 165.69
       },
       {
         "query_id": "q30",
@@ -2008,12 +2704,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 16.55
+        "latency_ms": 32.96
       },
       {
         "query_id": "q31",
@@ -2035,12 +2737,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 16.33
+        "latency_ms": 46.35
       },
       {
         "query_id": "q32",
@@ -2062,12 +2770,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.52
+        "latency_ms": 56.53
       },
       {
         "query_id": "q33",
@@ -2089,12 +2803,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.0
+        "latency_ms": 41.43
       },
       {
         "query_id": "q34",
@@ -2116,12 +2836,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 12.99
+        "latency_ms": 32.59
       },
       {
         "query_id": "q35",
@@ -2143,12 +2869,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 12.62
+        "latency_ms": 40.6
       },
       {
         "query_id": "q36",
@@ -2170,12 +2902,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.3333,
+          "map@10": 0.3333,
           "ndcg@10": 0.5
         },
-        "latency_ms": 13.2
+        "latency_ms": 28.99
       }
     ],
     "hybrid_rrf": [
@@ -2191,7 +2929,7 @@
           "postgres-vacuum-maintenance::chunk_002",
           "pgvector-indexing::chunk_000",
           "postgres-vacuum-maintenance::chunk_001",
-          "adr-014-vector-store::chunk_002"
+          "release-notes-search::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -2199,12 +2937,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.66
+        "latency_ms": 49.12
       },
       {
         "query_id": "q02",
@@ -2226,12 +2970,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.06
+        "latency_ms": 31.65
       },
       {
         "query_id": "q03",
@@ -2253,12 +3003,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.12
+        "latency_ms": 28.04
       },
       {
         "query_id": "q04",
@@ -2270,8 +3026,8 @@
         "top5_chunks": [
           "pgvector-indexing::chunk_001",
           "pgvector-indexing::chunk_000",
-          "postgres-vacuum-maintenance::chunk_000",
           "postgres-vacuum-maintenance::chunk_002",
+          "postgres-vacuum-maintenance::chunk_000",
           "pgvector-indexing::chunk_003"
         ],
         "first_relevant_rank": 1,
@@ -2280,12 +3036,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 12.94
+        "latency_ms": 27.93
       },
       {
         "query_id": "q05",
@@ -2299,7 +3061,7 @@
           "hybrid-search-fusion::chunk_001",
           "load-shedding-degradation::chunk_001",
           "release-notes-search::chunk_002",
-          "hybrid-search-fusion::chunk_003"
+          "observability-tracing::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -2307,12 +3069,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.13
+        "latency_ms": 25.71
       },
       {
         "query_id": "q06",
@@ -2334,12 +3102,18 @@
           "recall@3": 0.0,
           "recall@5": 0.0,
           "recall@10": 0.0,
+          "precision@1": 0.0,
+          "precision@3": 0.0,
+          "precision@5": 0.0,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 0.0,
           "hit_rate@5": 0.0,
+          "hit_rate@10": 0.0,
           "mrr@10": 0.0,
+          "map@10": 0.0,
           "ndcg@10": 0.0
         },
-        "latency_ms": 13.45
+        "latency_ms": 33.78
       },
       {
         "query_id": "q07",
@@ -2362,12 +3136,18 @@
           "recall@3": 0.5,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 0.75,
           "ndcg@10": 0.9448
         },
-        "latency_ms": 13.26
+        "latency_ms": 31.01
       },
       {
         "query_id": "q08",
@@ -2389,12 +3169,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.3
+        "latency_ms": 30.71
       },
       {
         "query_id": "q09",
@@ -2416,12 +3202,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 15.98
+        "latency_ms": 34.5
       },
       {
         "query_id": "q10",
@@ -2443,40 +3235,52 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 16.2
+        "latency_ms": 33.34
       },
       {
         "query_id": "q11",
         "category": "semantic",
         "query": "How do we stop Kubernetes readiness checks from timing out while ML weights load on boot?",
         "relevant_chunks": [
-          "fastapi-production::chunk_002",
-          "kubernetes-runbook::chunk_000"
+          "kubernetes-runbook::chunk_000",
+          "fastapi-production::chunk_002"
         ],
         "top5_chunks": [
           "kubernetes-runbook::chunk_000",
           "kubernetes-cpu-memory::chunk_000",
-          "fastapi-production::chunk_002",
           "kubernetes-cpu-memory::chunk_002",
-          "fastapi-security-checklist::chunk_002"
+          "fastapi-production::chunk_002",
+          "kubernetes-cpu-memory::chunk_001"
         ],
         "first_relevant_rank": 1,
         "metrics": {
           "recall@1": 0.5,
-          "recall@3": 1.0,
+          "recall@3": 0.5,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 0.6885
+          "map@10": 0.75,
+          "ndcg@10": 0.6313
         },
-        "latency_ms": 13.15
+        "latency_ms": 46.34
       },
       {
         "query_id": "q12",
@@ -2489,8 +3293,8 @@
           "fastapi-production::chunk_003",
           "timeouts-circuit-breakers::chunk_000",
           "container-networking-dns::chunk_001",
-          "load-shedding-degradation::chunk_001",
-          "redis-topology-failover::chunk_001"
+          "redis-topology-failover::chunk_001",
+          "load-shedding-degradation::chunk_001"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -2498,12 +3302,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 12.87
+        "latency_ms": 102.45
       },
       {
         "query_id": "q13",
@@ -2525,12 +3335,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.04
+        "latency_ms": 88.03
       },
       {
         "query_id": "q14",
@@ -2552,12 +3368,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.13
+        "latency_ms": 64.12
       },
       {
         "query_id": "q15",
@@ -2579,26 +3401,32 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.08
+        "latency_ms": 52.4
       },
       {
         "query_id": "q16",
         "category": "semantic",
         "query": "How can we stop hundreds of callers from hammering Postgres simultaneously right as a hot cache entry expires?",
         "relevant_chunks": [
-          "distributed-caching::chunk_002",
-          "distributed-caching::chunk_001"
+          "distributed-caching::chunk_001",
+          "distributed-caching::chunk_002"
         ],
         "top5_chunks": [
-          "distributed-caching::chunk_002",
           "distributed-caching::chunk_001",
-          "distributed-caching::chunk_000",
+          "distributed-caching::chunk_002",
           "redis-topology-failover::chunk_002",
+          "distributed-caching::chunk_000",
           "distributed-caching::chunk_003"
         ],
         "first_relevant_rank": 1,
@@ -2607,12 +3435,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
-          "ndcg@10": 0.7967
+          "map@10": 1.0,
+          "ndcg@10": 1.0
         },
-        "latency_ms": 13.0
+        "latency_ms": 65.07
       },
       {
         "query_id": "q17",
@@ -2634,12 +3468,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.56
+        "latency_ms": 95.59
       },
       {
         "query_id": "q18",
@@ -2661,12 +3501,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 12.94
+        "latency_ms": 70.98
       },
       {
         "query_id": "q19",
@@ -2688,12 +3534,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 12.97
+        "latency_ms": 140.39
       },
       {
         "query_id": "q20",
@@ -2705,9 +3557,9 @@
         "top5_chunks": [
           "auth-security::chunk_002",
           "llm-guardrails::chunk_001",
+          "postgres-pooling::chunk_003",
           "redis-rate-limiting::chunk_002",
-          "container-networking-dns::chunk_002",
-          "postgres-pooling::chunk_003"
+          "container-networking-dns::chunk_002"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -2715,12 +3567,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.31
+        "latency_ms": 129.12
       },
       {
         "query_id": "q21",
@@ -2742,12 +3600,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 32.66
+        "latency_ms": 4251.93
       },
       {
         "query_id": "q22",
@@ -2769,12 +3633,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 20.65
+        "latency_ms": 1323.41
       },
       {
         "query_id": "q23",
@@ -2787,8 +3657,8 @@
           "chunking-strategies::chunk_002",
           "llm-guardrails::chunk_003",
           "chunking-strategies::chunk_003",
-          "fastapi-production::chunk_003",
-          "redis-rate-limiting::chunk_000"
+          "redis-rate-limiting::chunk_000",
+          "fastapi-production::chunk_003"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -2796,12 +3666,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 17.22
+        "latency_ms": 42.49
       },
       {
         "query_id": "q24",
@@ -2823,12 +3699,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.5,
+          "map@10": 0.5,
           "ndcg@10": 0.6309
         },
-        "latency_ms": 16.54
+        "latency_ms": 41.21
       },
       {
         "query_id": "q25",
@@ -2850,12 +3732,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 15.37
+        "latency_ms": 44.76
       },
       {
         "query_id": "q26",
@@ -2865,24 +3753,30 @@
           "postgres-pooling::chunk_002"
         ],
         "top5_chunks": [
-          "postgres-pooling::chunk_002",
           "postgres-vacuum-maintenance::chunk_001",
+          "postgres-pooling::chunk_002",
           "postgres-vacuum-maintenance::chunk_002",
           "postgres-pooling::chunk_000",
           "pgvector-indexing::chunk_003"
         ],
-        "first_relevant_rank": 1,
+        "first_relevant_rank": 2,
         "metrics": {
-          "recall@1": 1.0,
+          "recall@1": 0.0,
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "hit_rate@1": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
-          "mrr@10": 1.0,
-          "ndcg@10": 1.0
+          "hit_rate@10": 1.0,
+          "mrr@10": 0.5,
+          "map@10": 0.5,
+          "ndcg@10": 0.6309
         },
-        "latency_ms": 17.0
+        "latency_ms": 39.74
       },
       {
         "query_id": "q27",
@@ -2896,7 +3790,7 @@
           "llm-guardrails::chunk_003",
           "llm-guardrails::chunk_000",
           "auth-security::chunk_002",
-          "distributed-caching::chunk_003"
+          "llm-guardrails::chunk_002"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -2904,12 +3798,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 14.78
+        "latency_ms": 36.03
       },
       {
         "query_id": "q28",
@@ -2931,12 +3831,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 14.68
+        "latency_ms": 70.38
       },
       {
         "query_id": "q29",
@@ -2951,7 +3857,7 @@
           "incident-inc-2041::chunk_002",
           "release-notes-search::chunk_001",
           "release-notes-search::chunk_000",
-          "release-notes-search::chunk_002"
+          "incident-inc-2041::chunk_003"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -2959,12 +3865,18 @@
           "recall@3": 0.5,
           "recall@5": 0.5,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 0.6429,
           "ndcg@10": 0.918
         },
-        "latency_ms": 15.59
+        "latency_ms": 77.25
       },
       {
         "query_id": "q30",
@@ -2977,8 +3889,8 @@
           "redis-rate-limiting::chunk_002",
           "distributed-caching::chunk_001",
           "llm-guardrails::chunk_001",
-          "redis-rate-limiting::chunk_001",
-          "auth-security::chunk_003"
+          "auth-security::chunk_003",
+          "redis-rate-limiting::chunk_001"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -2986,12 +3898,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 14.15
+        "latency_ms": 102.92
       },
       {
         "query_id": "q31",
@@ -3013,12 +3931,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 14.68
+        "latency_ms": 82.39
       },
       {
         "query_id": "q32",
@@ -3040,12 +3964,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 14.62
+        "latency_ms": 102.82
       },
       {
         "query_id": "q33",
@@ -3067,12 +3997,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.54
+        "latency_ms": 62.88
       },
       {
         "query_id": "q34",
@@ -3084,9 +4020,9 @@
         "top5_chunks": [
           "postgres-vacuum-maintenance::chunk_001",
           "postgres-vacuum-maintenance::chunk_002",
-          "pgvector-indexing::chunk_003",
           "pgvector-indexing::chunk_002",
-          "postgres-pooling::chunk_003"
+          "pgvector-indexing::chunk_003",
+          "release-notes-search::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -3094,12 +4030,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 14.8
+        "latency_ms": 170.34
       },
       {
         "query_id": "q35",
@@ -3112,8 +4054,8 @@
           "kubernetes-cpu-memory::chunk_000",
           "kubernetes-runbook::chunk_003",
           "observability-tracing::chunk_001",
-          "kubernetes-runbook::chunk_001",
-          "release-notes-search::chunk_002"
+          "kubernetes-cpu-memory::chunk_002",
+          "kubernetes-runbook::chunk_000"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -3121,12 +4063,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 13.54
+        "latency_ms": 65.24
       },
       {
         "query_id": "q36",
@@ -3148,12 +4096,1212 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.5,
+          "map@10": 0.5,
           "ndcg@10": 0.6309
         },
-        "latency_ms": 17.91
+        "latency_ms": 50.35
+      }
+    ],
+    "hybrid_weighted": [
+      {
+        "query_id": "q01",
+        "category": "precision_distractor",
+        "query": "How do I boost vector search recall on an existing Postgres index at query time without recreating it?",
+        "relevant_chunks": [
+          "pgvector-indexing::chunk_003"
+        ],
+        "top5_chunks": [
+          "pgvector-indexing::chunk_003",
+          "pgvector-indexing::chunk_000",
+          "postgres-vacuum-maintenance::chunk_002",
+          "postgres-vacuum-maintenance::chunk_001",
+          "release-notes-search::chunk_000"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 52.78
+      },
+      {
+        "query_id": "q02",
+        "category": "precision_distractor",
+        "query": "Which index creation knobs control HNSW graph connectivity and build speed?",
+        "relevant_chunks": [
+          "pgvector-indexing::chunk_002"
+        ],
+        "top5_chunks": [
+          "pgvector-indexing::chunk_002",
+          "postgres-vacuum-maintenance::chunk_001",
+          "postgres-vacuum-maintenance::chunk_002",
+          "pgvector-indexing::chunk_003",
+          "postgres-pooling::chunk_003"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 47.7
+      },
+      {
+        "query_id": "q03",
+        "category": "lexical",
+        "query": "ERR_PGVEC_409 dimension mismatch",
+        "relevant_chunks": [
+          "pgvector-indexing::chunk_004"
+        ],
+        "top5_chunks": [
+          "pgvector-indexing::chunk_004",
+          "release-notes-search::chunk_000",
+          "adr-014-vector-store::chunk_002",
+          "pgvector-indexing::chunk_003",
+          "pgvector-indexing::chunk_000"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 50.16
+      },
+      {
+        "query_id": "q04",
+        "category": "semantic",
+        "query": "Why does creating an IVFFlat index on an empty table hurt search accuracy?",
+        "relevant_chunks": [
+          "pgvector-indexing::chunk_001"
+        ],
+        "top5_chunks": [
+          "pgvector-indexing::chunk_001",
+          "pgvector-indexing::chunk_000",
+          "postgres-vacuum-maintenance::chunk_000",
+          "postgres-vacuum-maintenance::chunk_002",
+          "pgvector-indexing::chunk_003"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 43.61
+      },
+      {
+        "query_id": "q05",
+        "category": "precision_distractor",
+        "query": "Why would a team pick min-max linear score blending over RRF?",
+        "relevant_chunks": [
+          "hybrid-search-fusion::chunk_002"
+        ],
+        "top5_chunks": [
+          "hybrid-search-fusion::chunk_002",
+          "hybrid-search-fusion::chunk_001",
+          "release-notes-search::chunk_002",
+          "load-shedding-degradation::chunk_001",
+          "llm-guardrails::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 51.62
+      },
+      {
+        "query_id": "q06",
+        "category": "semantic",
+        "query": "How do you merge lexical and vector rankings when their raw similarity scores live on incompatible scales?",
+        "relevant_chunks": [
+          "hybrid-search-fusion::chunk_001"
+        ],
+        "top5_chunks": [
+          "llm-guardrails::chunk_002",
+          "observability-tracing::chunk_003",
+          "hybrid-search-fusion::chunk_002",
+          "hybrid-search-fusion::chunk_000",
+          "observability-tracing::chunk_001"
+        ],
+        "first_relevant_rank": 8,
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.0,
+          "precision@5": 0.0,
+          "hit_rate@1": 0.0,
+          "hit_rate@3": 0.0,
+          "hit_rate@5": 0.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 0.125,
+          "map@10": 0.125,
+          "ndcg@10": 0.3155
+        },
+        "latency_ms": 33.65
+      },
+      {
+        "query_id": "q07",
+        "category": "precision_distractor",
+        "query": "How did we cut cross-encoder p95 latency from 310 ms down to 145 ms on CPU nodes?",
+        "relevant_chunks": [
+          "release-notes-search::chunk_002",
+          "hybrid-search-fusion::chunk_003"
+        ],
+        "top5_chunks": [
+          "release-notes-search::chunk_002",
+          "observability-tracing::chunk_001",
+          "hybrid-search-fusion::chunk_003",
+          "load-shedding-degradation::chunk_001",
+          "kubernetes-runbook::chunk_003"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 0.8333,
+          "ndcg@10": 0.9639
+        },
+        "latency_ms": 46.25
+      },
+      {
+        "query_id": "q08",
+        "category": "semantic",
+        "query": "Why do bi-encoder embeddings struggle when users search for SKUs or CLI flags?",
+        "relevant_chunks": [
+          "hybrid-search-fusion::chunk_000"
+        ],
+        "top5_chunks": [
+          "hybrid-search-fusion::chunk_000",
+          "embedding-selection::chunk_000",
+          "hybrid-search-fusion::chunk_003",
+          "embedding-selection::chunk_002",
+          "release-notes-search::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 34.78
+      },
+      {
+        "query_id": "q09",
+        "category": "precision_distractor",
+        "query": "At what payload size does Starlette switch multipart file uploads from RAM to temp disk?",
+        "relevant_chunks": [
+          "fastapi-production::chunk_001"
+        ],
+        "top5_chunks": [
+          "fastapi-production::chunk_001",
+          "postgres-vacuum-maintenance::chunk_002",
+          "load-shedding-degradation::chunk_000",
+          "postgres-pooling::chunk_002",
+          "release-notes-search::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 31.2
+      },
+      {
+        "query_id": "q10",
+        "category": "semantic",
+        "query": "Why does calling PyTorch directly inside an async FastAPI handler stall other concurrent users?",
+        "relevant_chunks": [
+          "fastapi-production::chunk_000"
+        ],
+        "top5_chunks": [
+          "fastapi-production::chunk_000",
+          "kubernetes-cpu-memory::chunk_000",
+          "distributed-caching::chunk_001",
+          "fastapi-production::chunk_003",
+          "load-shedding-degradation::chunk_000"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 33.94
+      },
+      {
+        "query_id": "q11",
+        "category": "semantic",
+        "query": "How do we stop Kubernetes readiness checks from timing out while ML weights load on boot?",
+        "relevant_chunks": [
+          "kubernetes-runbook::chunk_000",
+          "fastapi-production::chunk_002"
+        ],
+        "top5_chunks": [
+          "kubernetes-runbook::chunk_000",
+          "kubernetes-cpu-memory::chunk_000",
+          "kubernetes-cpu-memory::chunk_002",
+          "fastapi-production::chunk_002",
+          "kubernetes-runbook::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.4,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 0.75,
+          "ndcg@10": 0.6313
+        },
+        "latency_ms": 33.43
+      },
+      {
+        "query_id": "q12",
+        "category": "lexical",
+        "query": "HTTP 429 Retry-After full jitter backoff",
+        "relevant_chunks": [
+          "fastapi-production::chunk_003"
+        ],
+        "top5_chunks": [
+          "fastapi-production::chunk_003",
+          "timeouts-circuit-breakers::chunk_000",
+          "load-shedding-degradation::chunk_000",
+          "load-shedding-degradation::chunk_001",
+          "timeouts-circuit-breakers::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 33.2
+      },
+      {
+        "query_id": "q13",
+        "category": "semantic",
+        "query": "Why did cluster node drains hang indefinitely during upgrades when we protected 100% of pods?",
+        "relevant_chunks": [
+          "kubernetes-runbook::chunk_001"
+        ],
+        "top5_chunks": [
+          "kubernetes-runbook::chunk_001",
+          "kubernetes-cpu-memory::chunk_000",
+          "redis-topology-failover::chunk_001",
+          "kubernetes-runbook::chunk_002",
+          "kubernetes-cpu-memory::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 31.82
+      },
+      {
+        "query_id": "q14",
+        "category": "lexical",
+        "query": "Exit Code 137 OOMKilled OMP_NUM_THREADS TOKENIZERS_PARALLELISM",
+        "relevant_chunks": [
+          "kubernetes-runbook::chunk_002"
+        ],
+        "top5_chunks": [
+          "kubernetes-runbook::chunk_002",
+          "incident-inc-2041::chunk_001",
+          "release-notes-search::chunk_002",
+          "bm25-tokenization::chunk_001",
+          "release-notes-search::chunk_001"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 38.95
+      },
+      {
+        "query_id": "q15",
+        "category": "semantic",
+        "query": "Why is CPU percentage a bad autoscaling trigger for vector search pods and what should replace it?",
+        "relevant_chunks": [
+          "kubernetes-runbook::chunk_003"
+        ],
+        "top5_chunks": [
+          "kubernetes-runbook::chunk_003",
+          "kubernetes-cpu-memory::chunk_000",
+          "observability-tracing::chunk_001",
+          "postgres-vacuum-maintenance::chunk_000",
+          "release-notes-search::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 30.31
+      },
+      {
+        "query_id": "q16",
+        "category": "semantic",
+        "query": "How can we stop hundreds of callers from hammering Postgres simultaneously right as a hot cache entry expires?",
+        "relevant_chunks": [
+          "distributed-caching::chunk_001",
+          "distributed-caching::chunk_002"
+        ],
+        "top5_chunks": [
+          "distributed-caching::chunk_001",
+          "distributed-caching::chunk_002",
+          "redis-topology-failover::chunk_002",
+          "distributed-caching::chunk_000",
+          "distributed-caching::chunk_003"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 34.29
+      },
+      {
+        "query_id": "q17",
+        "category": "precision_distractor",
+        "query": "How can workers refresh hot cache keys before TTL expiry without using distributed locks?",
+        "relevant_chunks": [
+          "distributed-caching::chunk_002"
+        ],
+        "top5_chunks": [
+          "distributed-caching::chunk_002",
+          "redis-rate-limiting::chunk_001",
+          "distributed-caching::chunk_000",
+          "distributed-caching::chunk_003",
+          "distributed-caching::chunk_001"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 45.77
+      },
+      {
+        "query_id": "q18",
+        "category": "semantic",
+        "query": "How do we defend Postgres against attackers spamming lookups for document IDs that do not exist?",
+        "relevant_chunks": [
+          "distributed-caching::chunk_003"
+        ],
+        "top5_chunks": [
+          "distributed-caching::chunk_003",
+          "llm-guardrails::chunk_000",
+          "postgres-pooling::chunk_003",
+          "llm-guardrails::chunk_001",
+          "auth-security::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 63.89
+      },
+      {
+        "query_id": "q19",
+        "category": "semantic",
+        "query": "Why is OAuth Implicit Flow banned for browser SPAs and what replaces it?",
+        "relevant_chunks": [
+          "auth-security::chunk_001"
+        ],
+        "top5_chunks": [
+          "auth-security::chunk_001",
+          "auth-security::chunk_002",
+          "fastapi-security-checklist::chunk_002",
+          "fastapi-security-checklist::chunk_000",
+          "load-shedding-degradation::chunk_000"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 53.19
+      },
+      {
+        "query_id": "q20",
+        "category": "precision_distractor",
+        "query": "How do we block cloud metadata IP 169.254.169.254 when ingesting documents from user-supplied URLs?",
+        "relevant_chunks": [
+          "auth-security::chunk_002"
+        ],
+        "top5_chunks": [
+          "auth-security::chunk_002",
+          "distributed-caching::chunk_003",
+          "llm-guardrails::chunk_001",
+          "load-shedding-degradation::chunk_000",
+          "redis-rate-limiting::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 33.73
+      },
+      {
+        "query_id": "q21",
+        "category": "lexical",
+        "query": "X-Signature-256 hmac.compare_digest 300 seconds",
+        "relevant_chunks": [
+          "auth-security::chunk_003"
+        ],
+        "top5_chunks": [
+          "auth-security::chunk_003",
+          "postgres-vacuum-maintenance::chunk_002",
+          "bm25-tokenization::chunk_001",
+          "release-notes-search::chunk_002",
+          "distributed-caching::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 35.32
+      },
+      {
+        "query_id": "q22",
+        "category": "semantic",
+        "query": "What fixes short config chunks that lack the document subject name in their body text?",
+        "relevant_chunks": [
+          "chunking-strategies::chunk_001"
+        ],
+        "top5_chunks": [
+          "chunking-strategies::chunk_001",
+          "chunking-strategies::chunk_002",
+          "chunking-strategies::chunk_000",
+          "chunking-strategies::chunk_003",
+          "llm-guardrails::chunk_001"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 51.29
+      },
+      {
+        "query_id": "q23",
+        "category": "precision_distractor",
+        "query": "Why retrieve on small 250-token chunks and then swap in larger 1200-token windows for the LLM?",
+        "relevant_chunks": [
+          "chunking-strategies::chunk_002"
+        ],
+        "top5_chunks": [
+          "chunking-strategies::chunk_002",
+          "llm-guardrails::chunk_003",
+          "chunking-strategies::chunk_003",
+          "release-notes-search::chunk_001",
+          "fastapi-production::chunk_003"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 47.48
+      },
+      {
+        "query_id": "q24",
+        "category": "precision_distractor",
+        "query": "Which metric scores graded relevance across every position in top K rather than only the first match?",
+        "relevant_chunks": [
+          "rag-evaluation-metrics::chunk_002"
+        ],
+        "top5_chunks": [
+          "rag-evaluation-metrics::chunk_002",
+          "rag-evaluation-metrics::chunk_001",
+          "rag-evaluation-metrics::chunk_000",
+          "rag-evaluation-metrics::chunk_003",
+          "llm-guardrails::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 33.58
+      },
+      {
+        "query_id": "q25",
+        "category": "semantic",
+        "query": "Why do session-level Postgres settings leak across tenants behind PgBouncer?",
+        "relevant_chunks": [
+          "postgres-pooling::chunk_000"
+        ],
+        "top5_chunks": [
+          "postgres-pooling::chunk_000",
+          "adr-014-vector-store::chunk_000",
+          "postgres-pooling::chunk_001",
+          "postgres-pooling::chunk_002",
+          "pgvector-indexing::chunk_004"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 32.44
+      },
+      {
+        "query_id": "q26",
+        "category": "precision_distractor",
+        "query": "Why does inserting 50,000 embeddings in one Postgres transaction bloat HNSW pages?",
+        "relevant_chunks": [
+          "postgres-pooling::chunk_002"
+        ],
+        "top5_chunks": [
+          "postgres-pooling::chunk_002",
+          "postgres-vacuum-maintenance::chunk_001",
+          "postgres-vacuum-maintenance::chunk_002",
+          "pgvector-indexing::chunk_002",
+          "pgvector-indexing::chunk_003"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 33.71
+      },
+      {
+        "query_id": "q27",
+        "category": "semantic",
+        "query": "How do we stop malicious instructions hidden inside indexed Markdown from hijacking the LLM?",
+        "relevant_chunks": [
+          "llm-guardrails::chunk_001"
+        ],
+        "top5_chunks": [
+          "llm-guardrails::chunk_001",
+          "llm-guardrails::chunk_003",
+          "llm-guardrails::chunk_000",
+          "auth-security::chunk_002",
+          "bm25-tokenization::chunk_001"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 33.32
+      },
+      {
+        "query_id": "q28",
+        "category": "precision_distractor",
+        "query": "At what logit threshold should the RAG answer generator abstain when cross-encoder confidence is low?",
+        "relevant_chunks": [
+          "llm-guardrails::chunk_002"
+        ],
+        "top5_chunks": [
+          "llm-guardrails::chunk_002",
+          "hybrid-search-fusion::chunk_003",
+          "release-notes-search::chunk_002",
+          "observability-tracing::chunk_000",
+          "embedding-selection::chunk_000"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 31.17
+      },
+      {
+        "query_id": "q29",
+        "category": "lexical",
+        "query": "INC-2041 Recall@5 0.62 deployment v2.18.0",
+        "relevant_chunks": [
+          "incident-inc-2041::chunk_001",
+          "incident-inc-2041::chunk_000"
+        ],
+        "top5_chunks": [
+          "incident-inc-2041::chunk_000",
+          "incident-inc-2041::chunk_002",
+          "release-notes-search::chunk_001",
+          "incident-inc-2041::chunk_001",
+          "release-notes-search::chunk_000"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.4,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 0.75,
+          "ndcg@10": 0.9448
+        },
+        "latency_ms": 28.86
+      },
+      {
+        "query_id": "q30",
+        "category": "lexical",
+        "query": "CROSSSLOT Keys in request don't hash to the same slot",
+        "relevant_chunks": [
+          "redis-rate-limiting::chunk_002"
+        ],
+        "top5_chunks": [
+          "redis-rate-limiting::chunk_002",
+          "distributed-caching::chunk_001",
+          "release-notes-search::chunk_002",
+          "llm-guardrails::chunk_001",
+          "auth-security::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 26.28
+      },
+      {
+        "query_id": "q31",
+        "category": "precision_distractor",
+        "query": "Which Redis eviction policy keeps durable session keys safe while dropping TTL cache entries?",
+        "relevant_chunks": [
+          "redis-rate-limiting::chunk_001"
+        ],
+        "top5_chunks": [
+          "redis-rate-limiting::chunk_001",
+          "distributed-caching::chunk_000",
+          "redis-rate-limiting::chunk_002",
+          "redis-rate-limiting::chunk_000",
+          "redis-topology-failover::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 26.77
+      },
+      {
+        "query_id": "q32",
+        "category": "semantic",
+        "query": "Why does Kubernetes default DNS search path config multiply external API lookup latency?",
+        "relevant_chunks": [
+          "container-networking-dns::chunk_000"
+        ],
+        "top5_chunks": [
+          "container-networking-dns::chunk_000",
+          "kubernetes-runbook::chunk_003",
+          "container-networking-dns::chunk_002",
+          "kubernetes-cpu-memory::chunk_002",
+          "observability-tracing::chunk_001"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 31.82
+      },
+      {
+        "query_id": "q33",
+        "category": "precision_distractor",
+        "query": "Why did SQL searches for NOT IN fail when English stopwords were stripped?",
+        "relevant_chunks": [
+          "bm25-tokenization::chunk_002"
+        ],
+        "top5_chunks": [
+          "bm25-tokenization::chunk_002",
+          "rag-evaluation-metrics::chunk_003",
+          "bm25-tokenization::chunk_001",
+          "release-notes-search::chunk_001",
+          "llm-guardrails::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 26.58
+      },
+      {
+        "query_id": "q34",
+        "category": "semantic",
+        "query": "How do we rebuild a degraded Postgres HNSW vector index online without blocking reads?",
+        "relevant_chunks": [
+          "postgres-vacuum-maintenance::chunk_001"
+        ],
+        "top5_chunks": [
+          "postgres-vacuum-maintenance::chunk_001",
+          "postgres-vacuum-maintenance::chunk_002",
+          "pgvector-indexing::chunk_002",
+          "pgvector-indexing::chunk_003",
+          "release-notes-search::chunk_000"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 20.64
+      },
+      {
+        "query_id": "q35",
+        "category": "precision_distractor",
+        "query": "Why do Python ML pods suffer erratic 100ms latency spikes when node CPU still looks idle?",
+        "relevant_chunks": [
+          "kubernetes-cpu-memory::chunk_000"
+        ],
+        "top5_chunks": [
+          "kubernetes-cpu-memory::chunk_000",
+          "kubernetes-runbook::chunk_003",
+          "kubernetes-cpu-memory::chunk_002",
+          "observability-tracing::chunk_001",
+          "kubernetes-runbook::chunk_002"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 21.64
+      },
+      {
+        "query_id": "q36",
+        "category": "semantic",
+        "query": "What should our search API do during traffic spikes if cross-encoder CPU queues exceed 250 ms?",
+        "relevant_chunks": [
+          "load-shedding-degradation::chunk_001"
+        ],
+        "top5_chunks": [
+          "load-shedding-degradation::chunk_001",
+          "hybrid-search-fusion::chunk_003",
+          "release-notes-search::chunk_002",
+          "observability-tracing::chunk_001",
+          "load-shedding-degradation::chunk_000"
+        ],
+        "first_relevant_rank": 1,
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
+          "mrr@10": 1.0,
+          "map@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "latency_ms": 19.16
       }
     ],
     "hybrid_rerank": [
@@ -3177,12 +5325,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 84.7
+        "latency_ms": 535.53
       },
       {
         "query_id": "q02",
@@ -3204,12 +5358,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 83.0
+        "latency_ms": 1069.33
       },
       {
         "query_id": "q03",
@@ -3231,12 +5391,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 77.06
+        "latency_ms": 351.73
       },
       {
         "query_id": "q04",
@@ -3248,9 +5414,9 @@
         "top5_chunks": [
           "pgvector-indexing::chunk_001",
           "pgvector-indexing::chunk_000",
-          "hybrid-search-fusion::chunk_003",
           "postgres-pooling::chunk_003",
-          "postgres-vacuum-maintenance::chunk_000"
+          "postgres-vacuum-maintenance::chunk_000",
+          "release-notes-search::chunk_001"
         ],
         "first_relevant_rank": 1,
         "metrics": {
@@ -3258,12 +5424,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 79.67
+        "latency_ms": 1819.36
       },
       {
         "query_id": "q05",
@@ -3285,12 +5457,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 70.49
+        "latency_ms": 10211.21
       },
       {
         "query_id": "q06",
@@ -3312,12 +5490,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 0.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 0.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 0.5,
+          "map@10": 0.5,
           "ndcg@10": 0.6309
         },
-        "latency_ms": 71.0
+        "latency_ms": 3759.29
       },
       {
         "query_id": "q07",
@@ -3340,12 +5524,18 @@
           "recall@3": 0.5,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 0.75,
           "ndcg@10": 0.9448
         },
-        "latency_ms": 82.15
+        "latency_ms": 515.44
       },
       {
         "query_id": "q08",
@@ -3367,12 +5557,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 80.4
+        "latency_ms": 497.89
       },
       {
         "query_id": "q09",
@@ -3394,12 +5590,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 82.32
+        "latency_ms": 1198.12
       },
       {
         "query_id": "q10",
@@ -3421,20 +5623,26 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 76.16
+        "latency_ms": 303.79
       },
       {
         "query_id": "q11",
         "category": "semantic",
         "query": "How do we stop Kubernetes readiness checks from timing out while ML weights load on boot?",
         "relevant_chunks": [
-          "fastapi-production::chunk_002",
-          "kubernetes-runbook::chunk_000"
+          "kubernetes-runbook::chunk_000",
+          "fastapi-production::chunk_002"
         ],
         "top5_chunks": [
           "kubernetes-runbook::chunk_000",
@@ -3449,12 +5657,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 0.7967
         },
-        "latency_ms": 84.85
+        "latency_ms": 518.6
       },
       {
         "query_id": "q12",
@@ -3476,12 +5690,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 84.29
+        "latency_ms": 476.25
       },
       {
         "query_id": "q13",
@@ -3503,12 +5723,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 87.2
+        "latency_ms": 267.99
       },
       {
         "query_id": "q14",
@@ -3530,12 +5756,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 93.48
+        "latency_ms": 237.37
       },
       {
         "query_id": "q15",
@@ -3557,20 +5789,26 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 115.94
+        "latency_ms": 660.11
       },
       {
         "query_id": "q16",
         "category": "semantic",
         "query": "How can we stop hundreds of callers from hammering Postgres simultaneously right as a hot cache entry expires?",
         "relevant_chunks": [
-          "distributed-caching::chunk_002",
-          "distributed-caching::chunk_001"
+          "distributed-caching::chunk_001",
+          "distributed-caching::chunk_002"
         ],
         "top5_chunks": [
           "distributed-caching::chunk_001",
@@ -3585,12 +5823,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 0.8333,
           "ndcg@10": 0.9639
         },
-        "latency_ms": 200.79
+        "latency_ms": 319.01
       },
       {
         "query_id": "q17",
@@ -3612,12 +5856,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 188.57
+        "latency_ms": 775.47
       },
       {
         "query_id": "q18",
@@ -3639,12 +5889,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 166.73
+        "latency_ms": 308.16
       },
       {
         "query_id": "q19",
@@ -3666,12 +5922,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 192.44
+        "latency_ms": 879.85
       },
       {
         "query_id": "q20",
@@ -3693,12 +5955,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 182.18
+        "latency_ms": 2238.15
       },
       {
         "query_id": "q21",
@@ -3720,12 +5988,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 165.69
+        "latency_ms": 657.8
       },
       {
         "query_id": "q22",
@@ -3747,12 +6021,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 154.57
+        "latency_ms": 993.27
       },
       {
         "query_id": "q23",
@@ -3774,12 +6054,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 140.44
+        "latency_ms": 633.96
       },
       {
         "query_id": "q24",
@@ -3801,12 +6087,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 176.14
+        "latency_ms": 1510.99
       },
       {
         "query_id": "q25",
@@ -3828,12 +6120,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 271.56
+        "latency_ms": 864.81
       },
       {
         "query_id": "q26",
@@ -3855,12 +6153,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 201.55
+        "latency_ms": 299.1
       },
       {
         "query_id": "q27",
@@ -3882,12 +6186,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 141.01
+        "latency_ms": 949.39
       },
       {
         "query_id": "q28",
@@ -3909,12 +6219,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 158.78
+        "latency_ms": 418.86
       },
       {
         "query_id": "q29",
@@ -3937,12 +6253,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.6667,
+          "precision@5": 0.4,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 164.61
+        "latency_ms": 1114.55
       },
       {
         "query_id": "q30",
@@ -3964,12 +6286,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 423.72
+        "latency_ms": 1058.06
       },
       {
         "query_id": "q31",
@@ -3991,12 +6319,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 250.71
+        "latency_ms": 732.77
       },
       {
         "query_id": "q32",
@@ -4018,12 +6352,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 222.85
+        "latency_ms": 1049.8
       },
       {
         "query_id": "q33",
@@ -4045,12 +6385,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 344.61
+        "latency_ms": 430.57
       },
       {
         "query_id": "q34",
@@ -4072,12 +6418,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 171.27
+        "latency_ms": 744.19
       },
       {
         "query_id": "q35",
@@ -4099,12 +6451,18 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 212.53
+        "latency_ms": 656.04
       },
       {
         "query_id": "q36",
@@ -4126,13 +6484,61 @@
           "recall@3": 1.0,
           "recall@5": 1.0,
           "recall@10": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.3333,
+          "precision@5": 0.2,
           "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
           "hit_rate@5": 1.0,
+          "hit_rate@10": 1.0,
           "mrr@10": 1.0,
+          "map@10": 1.0,
           "ndcg@10": 1.0
         },
-        "latency_ms": 195.99
+        "latency_ms": 267.23
       }
     ]
-  }
+  },
+  "weight_sweep": [
+    {
+      "dense_weight": 0.2,
+      "bm25_weight": 0.8,
+      "recall@1": 0.9167,
+      "recall@5": 0.9722,
+      "mrr@10": 0.9722,
+      "ndcg@10": 0.9592
+    },
+    {
+      "dense_weight": 0.4,
+      "bm25_weight": 0.6,
+      "recall@1": 0.9167,
+      "recall@5": 0.9722,
+      "mrr@10": 0.9722,
+      "ndcg@10": 0.9602
+    },
+    {
+      "dense_weight": 0.55,
+      "bm25_weight": 0.45,
+      "recall@1": 0.8333,
+      "recall@5": 0.9583,
+      "mrr@10": 0.9306,
+      "ndcg@10": 0.9274
+    },
+    {
+      "dense_weight": 0.7,
+      "bm25_weight": 0.3,
+      "recall@1": 0.8333,
+      "recall@5": 0.9583,
+      "mrr@10": 0.9306,
+      "ndcg@10": 0.9222
+    },
+    {
+      "dense_weight": 0.85,
+      "bm25_weight": 0.15,
+      "recall@1": 0.8056,
+      "recall@5": 0.9583,
+      "mrr@10": 0.9012,
+      "ndcg@10": 0.9145
+    }
+  ]
 }

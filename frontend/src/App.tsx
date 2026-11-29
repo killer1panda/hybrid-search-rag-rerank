@@ -2,12 +2,15 @@ import { useCallback, useEffect, useState } from "react";
 import {
   CaretRight,
   ChartBar,
+  CheckCircle,
   Code,
   Database,
+  Keyboard,
   MagnifyingGlass,
   Moon,
   Stack,
   Sun,
+  X,
 } from "@phosphor-icons/react";
 import { api } from "./api";
 import { ApiView } from "./components/ApiView";
@@ -28,10 +31,18 @@ const NAV_ITEMS: { id: NavTab; label: string; icon: typeof MagnifyingGlass }[] =
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>("workbench");
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    const saved = localStorage.getItem("reranklab_theme");
+    if (saved === "light") return false;
+    if (saved === "dark") return true;
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
+  });
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [inspectorDocId, setInspectorDocId] = useState<string | null>(null);
+  const [externalQuery, setExternalQuery] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const [showShortcuts, setShowShortcuts] = useState(false);
   const [lastParams, setLastParams] = useState<{
     query: string;
     fusion: FusionMethod;
@@ -49,6 +60,16 @@ export default function App() {
     category: "",
   });
 
+  const notify = useCallback((msg: string) => {
+    setToast(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
   const refreshHealth = useCallback(() => {
     api
       .health()
@@ -64,10 +85,37 @@ export default function App() {
     const root = document.documentElement;
     if (darkMode) root.classList.add("dark");
     else root.classList.remove("dark");
+    localStorage.setItem("reranklab_theme", darkMode ? "dark" : "light");
   }, [darkMode]);
 
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inEditable =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if (inEditable) return;
+
+      if (e.key === "1") setActiveTab("workbench");
+      else if (e.key === "2") setActiveTab("benchmarks");
+      else if (e.key === "3") setActiveTab("corpus");
+      else if (e.key === "4") setActiveTab("api");
+      else if (e.key === "?") setShowShortcuts((v) => !v);
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
+
+  const openInspectorForDoc = (docId: string) => {
+    setInspectorDocId(docId);
+    setInspectorOpen(true);
+  };
+
   return (
-    <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="flex min-h-[100dvh] flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-500 focus:px-3 focus:py-1.5 focus:text-xs focus:font-semibold focus:text-zinc-950"
@@ -80,7 +128,7 @@ export default function App() {
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                 <Stack size={18} weight="bold" />
               </div>
               <div className="leading-none">
@@ -104,13 +152,17 @@ export default function App() {
                     aria-current={active ? "page" : undefined}
                     className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                       active
-                        ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-hairline)]"
+                        ? "border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     <Icon
                       size={15}
-                      className={active ? "text-emerald-400" : "text-[var(--text-muted)]"}
+                      className={
+                        active
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : "text-[var(--text-muted)]"
+                      }
                     />
                     {label}
                   </button>
@@ -119,7 +171,7 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             {health ? (
               <button
                 type="button"
@@ -148,6 +200,16 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => setShowShortcuts((v) => !v)}
+              aria-label="Keyboard shortcuts"
+              title="Keyboard shortcuts (?)"
+              className="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] sm:inline-flex"
+            >
+              <Keyboard size={16} />
+            </button>
+
+            <button
+              type="button"
               onClick={() => setDarkMode((v) => !v)}
               aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
               className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
@@ -168,7 +230,7 @@ export default function App() {
                 onClick={() => setActiveTab(id)}
                 className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
                   active
-                    ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                    ? "border border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
                     : "text-[var(--text-secondary)]"
                 }`}
               >
@@ -184,7 +246,7 @@ export default function App() {
       <div className="border-b border-[var(--border-hairline)] bg-workbench-grid">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-4 px-4 py-6 sm:px-6">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">
+            <div className="font-mono text-[11px] uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
               Two-Stage Retrieval Pipeline
             </div>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
@@ -207,27 +269,110 @@ export default function App() {
       </div>
 
       {/* Main Content */}
-      <main id="main-content" className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
-        {activeTab === "workbench" && <SearchWorkbench onParamsChange={setLastParams} />}
-        {activeTab === "benchmarks" && <BenchmarksView />}
+      <main id="main-content" className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6">
+        {activeTab === "workbench" && (
+          <SearchWorkbench
+            externalQuery={externalQuery}
+            onConsumeExternalQuery={() => setExternalQuery(null)}
+            onInspectDoc={openInspectorForDoc}
+            onNotify={notify}
+            onParamsChange={setLastParams}
+          />
+        )}
+        {activeTab === "benchmarks" && <BenchmarksView onNotify={notify} />}
         {activeTab === "corpus" && (
           <CorpusView
             onIndexUpdated={refreshHealth}
-            onInspectDoc={(docId) => {
-              setInspectorDocId(docId);
-              setInspectorOpen(true);
-            }}
+            onInspectDoc={openInspectorForDoc}
+            onNotify={notify}
           />
         )}
         {activeTab === "api" && <ApiView health={health} lastParams={lastParams} />}
       </main>
+
+      {/* Footer */}
+      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-xs text-[var(--text-muted)] sm:px-6">
+          <span className="font-mono">
+            RerankLab v0.2.0 · BM25 + {health?.vector_backend ?? "chroma"} + Cross-Encoder
+          </span>
+          <div className="flex items-center gap-4 font-mono">
+            <a href="/docs" target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)]">
+              OpenAPI /docs
+            </a>
+            <a href="/metrics" target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)]">
+              Prometheus /metrics
+            </a>
+            <a
+              href="https://github.com/killer1panda/hybrid-search-rag-rerank"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[var(--text-primary)]"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+      </footer>
 
       <DocumentInspectorDrawer
         open={inspectorOpen}
         initialDocId={inspectorDocId}
         onClose={() => setInspectorOpen(false)}
         onOpenCorpusTab={() => setActiveTab("corpus")}
+        onSearchDoc={(q) => {
+          setExternalQuery(q);
+          setActiveTab("workbench");
+        }}
+        onNotify={notify}
       />
+
+      {/* Keyboard Shortcuts Popover */}
+      {showShortcuts && (
+        <div className="fixed bottom-14 right-6 z-50 w-64 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-xl">
+          <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[var(--text-primary)]">
+            <span>Keyboard Shortcuts</span>
+            <button
+              type="button"
+              aria-label="Close shortcuts"
+              onClick={() => setShowShortcuts(false)}
+              className="cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            >
+              <X size={14} />
+            </button>
+          </div>
+          <ul className="space-y-1.5 font-mono text-[11px] text-[var(--text-secondary)]">
+            <li className="flex justify-between">
+              <span>Focus Search</span>
+              <span className="text-[var(--text-primary)]">Cmd / Ctrl + K</span>
+            </li>
+            <li className="flex justify-between">
+              <span>Switch Tabs</span>
+              <span className="text-[var(--text-primary)]">1 · 2 · 3 · 4</span>
+            </li>
+            <li className="flex justify-between">
+              <span>Close Drawer</span>
+              <span className="text-[var(--text-primary)]">Esc</span>
+            </li>
+            <li className="flex justify-between">
+              <span>Toggle Help</span>
+              <span className="text-[var(--text-primary)]">?</span>
+            </li>
+          </ul>
+        </div>
+      )}
+
+      {/* Toast Region */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-xl border border-emerald-500/40 bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-medium text-[var(--text-primary)] shadow-xl"
+        >
+          <CheckCircle size={15} weight="fill" className="text-emerald-500" />
+          <span>{toast}</span>
+        </div>
+      )}
     </div>
   );
 }

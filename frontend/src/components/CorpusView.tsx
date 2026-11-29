@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   ArrowsClockwise,
+  CaretRight,
   CheckCircle,
   Database,
   FileText,
@@ -11,7 +12,13 @@ import {
 import { api } from "../api";
 import type { DocumentSummary } from "../types";
 
-export function CorpusView({ onIndexUpdated }: { onIndexUpdated: () => void }) {
+export function CorpusView({
+  onIndexUpdated,
+  onInspectDoc,
+}: {
+  onIndexUpdated: () => void;
+  onInspectDoc: (docId: string) => void;
+}) {
   const [docs, setDocs] = useState<DocumentSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("");
@@ -178,7 +185,11 @@ export function CorpusView({ onIndexUpdated }: { onIndexUpdated: () => void }) {
               </thead>
               <tbody className="divide-y divide-[var(--border-hairline)]">
                 {filteredDocs.map((d) => (
-                  <tr key={d.doc_id} className="hover:bg-[var(--bg-elevated)]/40">
+                  <tr
+                    key={d.doc_id}
+                    onClick={() => onInspectDoc(d.doc_id)}
+                    className="cursor-pointer transition hover:bg-[var(--bg-elevated)]/60"
+                  >
                     <td className="py-2.5 pr-3">
                       <div className="flex items-center gap-2">
                         <FileText size={14} className="shrink-0 text-sky-400" />
@@ -196,7 +207,10 @@ export function CorpusView({ onIndexUpdated }: { onIndexUpdated: () => void }) {
                       </span>
                     </td>
                     <td className="py-2.5 pl-2 text-right font-mono font-semibold text-[var(--text-primary)]">
-                      {d.chunk_count}
+                      <span className="inline-flex items-center gap-1.5">
+                        {d.chunk_count}
+                        <CaretRight size={12} className="text-[var(--text-muted)]" />
+                      </span>
                     </td>
                   </tr>
                 ))}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
+  CaretRight,
   ChartBar,
   Code,
   Database,
@@ -12,6 +13,7 @@ import { api } from "./api";
 import { ApiView } from "./components/ApiView";
 import { BenchmarksView } from "./components/BenchmarksView";
 import { CorpusView } from "./components/CorpusView";
+import { DocumentInspectorDrawer } from "./components/DocumentInspectorDrawer";
 import { SearchWorkbench } from "./components/SearchWorkbench";
 import type { FusionMethod, HealthResponse } from "./types";
 
@@ -28,6 +30,8 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>("workbench");
   const [darkMode, setDarkMode] = useState(true);
   const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [inspectorDocId, setInspectorDocId] = useState<string | null>(null);
   const [lastParams, setLastParams] = useState<{
     query: string;
     fusion: FusionMethod;
@@ -117,14 +121,25 @@ export default function App() {
 
           <div className="flex items-center gap-2.5">
             {health ? (
-              <div className="hidden items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs lg:flex">
+              <button
+                type="button"
+                onClick={() => {
+                  setInspectorDocId(null);
+                  setInspectorOpen(true);
+                }}
+                title="Browse and inspect indexed documents"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs transition hover:border-emerald-500/40 hover:bg-[var(--bg-elevated)] active:translate-y-[1px]"
+              >
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                <span className="text-[var(--text-secondary)]">{health.vector_backend}</span>
-                <span className="text-[var(--border-strong)]">|</span>
+                <span className="hidden text-[var(--text-secondary)] sm:inline">
+                  {health.vector_backend}
+                </span>
+                <span className="hidden text-[var(--border-strong)] sm:inline">|</span>
                 <span className="text-[var(--text-primary)]">
                   {health.indexed_documents} docs · {health.indexed_chunks} chunks
                 </span>
-              </div>
+                <CaretRight size={12} className="text-[var(--text-muted)]" />
+              </button>
             ) : (
               <span className="hidden rounded-lg border border-[var(--border-hairline)] px-2.5 py-1 font-mono text-xs text-[var(--text-muted)] lg:inline-block">
                 connecting...
@@ -195,9 +210,24 @@ export default function App() {
       <main id="main-content" className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
         {activeTab === "workbench" && <SearchWorkbench onParamsChange={setLastParams} />}
         {activeTab === "benchmarks" && <BenchmarksView />}
-        {activeTab === "corpus" && <CorpusView onIndexUpdated={refreshHealth} />}
+        {activeTab === "corpus" && (
+          <CorpusView
+            onIndexUpdated={refreshHealth}
+            onInspectDoc={(docId) => {
+              setInspectorDocId(docId);
+              setInspectorOpen(true);
+            }}
+          />
+        )}
         {activeTab === "api" && <ApiView health={health} lastParams={lastParams} />}
       </main>
+
+      <DocumentInspectorDrawer
+        open={inspectorOpen}
+        initialDocId={inspectorDocId}
+        onClose={() => setInspectorOpen(false)}
+        onOpenCorpusTab={() => setActiveTab("corpus")}
+      />
     </div>
   );
 }

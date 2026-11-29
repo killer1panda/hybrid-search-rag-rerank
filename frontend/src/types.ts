@@ -18,6 +18,20 @@ export interface DocumentSummary {
   chunk_count: number;
 }
 
+export interface DocumentChunkDetail {
+  chunk_id: string;
+  doc_id: string;
+  title: string;
+  section: string;
+  content: string;
+  chunk_index: number;
+  metadata: Record<string, unknown>;
+}
+
+export interface DocumentDetail extends DocumentSummary {
+  chunks: DocumentChunkDetail[];
+}
+
 export interface ScoredChunk {
   chunk_id: string;
   doc_id: string;

@@ -138,6 +138,21 @@ class HybridRAGPipeline:
         """List currently indexed documents."""
         return self.bm25_index.list_documents()
 
+    def get_document(self, doc_id: str) -> dict[str, Any] | None:
+        """Return metadata and ordered chunks for a single indexed document."""
+        chunks = self.bm25_index.get_document_chunks(doc_id)
+        if not chunks:
+            return None
+        first = chunks[0]
+        return {
+            "doc_id": first.doc_id,
+            "title": first.title,
+            "category": first.metadata.get("category", "general"),
+            "source": first.metadata.get("source", "manual"),
+            "chunk_count": len(chunks),
+            "chunks": [c.model_dump() for c in chunks],
+        }
+
     def _run_retrievers(
         self,
         request: SearchRequest,

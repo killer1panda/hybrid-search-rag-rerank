@@ -66,6 +66,14 @@ def test_api_endpoints_end_to_end(tmp_path: Path) -> None:
         assert r_docs.status_code == 200
         assert r_docs.json()[0]["doc_id"] == "auth-1"
 
+        r_doc_detail = client.get("/documents/auth-1")
+        assert r_doc_detail.status_code == 200
+        assert r_doc_detail.json()["chunk_count"] == 1
+        assert r_doc_detail.json()["chunks"][0]["section"] == "Webhook HMAC"
+
+        r_doc_missing = client.get("/documents/nonexistent")
+        assert r_doc_missing.status_code == 404
+
         r_search = client.post(
             "/search",
             json={"query": "X-Signature-256 hmac.compare_digest", "mode": "hybrid_rerank", "top_k": 3},

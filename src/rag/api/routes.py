@@ -48,6 +48,15 @@ def list_documents(request: Request) -> list[dict[str, Any]]:
     return _get_pipeline(request).list_documents()
 
 
+@router.get("/documents/{doc_id}", tags=["ingestion"])
+def get_document(doc_id: str, request: Request) -> dict[str, Any]:
+    """Return full document metadata and ordered chunks for inspection."""
+    doc = _get_pipeline(request).get_document(doc_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail=f"Document '{doc_id}' not found.")
+    return doc
+
+
 @router.post("/ingest", response_model=IngestResponse, tags=["ingestion"])
 def ingest_documents(payload: IngestRequest, request: Request) -> IngestResponse:
     """Chunk, embed, and upsert a batch of documents."""

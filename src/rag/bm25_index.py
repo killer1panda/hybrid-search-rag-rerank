@@ -177,6 +177,13 @@ class BM25Index:
                 entry["chunk_count"] += 1
             return list(summary.values())
 
+    def get_document_chunks(self, doc_id: str) -> list[DocumentChunk]:
+        """Return all indexed chunks for a document ordered by chunk_index."""
+        with self._lock:
+            matching = [c for c in self._chunks if c.doc_id == doc_id]
+            matching.sort(key=lambda c: c.chunk_index)
+            return matching
+
     def search(
         self,
         query: str,

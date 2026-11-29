@@ -1,6 +1,7 @@
 import type {
   BenchmarkReport,
   CompareResponse,
+  DocumentDetail,
   DocumentSummary,
   FusionMethod,
   HealthResponse,
@@ -26,6 +27,8 @@ async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
 export const api = {
   health: () => requestJson<HealthResponse>("/health"),
   documents: () => requestJson<DocumentSummary[]>("/documents"),
+  documentDetail: (docId: string) =>
+    requestJson<DocumentDetail>(`/documents/${encodeURIComponent(docId)}`),
   benchmarks: () => requestJson<BenchmarkReport>("/benchmarks"),
 
   compare: (params: {

@@ -1,0 +1,294 @@
+[
+  {
+    "query_id": "q01",
+    "category": "precision_distractor",
+    "query": "How do I boost vector search recall on an existing Postgres index at query time without recreating it?",
+    "relevant_chunks": {
+      "pgvector-indexing::chunk_003": 2
+    }
+  },
+  {
+    "query_id": "q02",
+    "category": "precision_distractor",
+    "query": "Which index creation knobs control HNSW graph connectivity and build speed?",
+    "relevant_chunks": {
+      "pgvector-indexing::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q03",
+    "category": "lexical",
+    "query": "ERR_PGVEC_409 dimension mismatch",
+    "relevant_chunks": {
+      "pgvector-indexing::chunk_004": 2
+    }
+  },
+  {
+    "query_id": "q04",
+    "category": "semantic",
+    "query": "Why does creating an IVFFlat index on an empty table hurt search accuracy?",
+    "relevant_chunks": {
+      "pgvector-indexing::chunk_001": 2
+    }
+  },
+  {
+    "query_id": "q05",
+    "category": "precision_distractor",
+    "query": "Why would a team pick min-max linear score blending over RRF?",
+    "relevant_chunks": {
+      "hybrid-search-fusion::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q06",
+    "category": "semantic",
+    "query": "How do you merge lexical and vector rankings when their raw similarity scores live on incompatible scales?",
+    "relevant_chunks": {
+      "hybrid-search-fusion::chunk_001": 2
+    }
+  },
+  {
+    "query_id": "q07",
+    "category": "precision_distractor",
+    "query": "How did we cut cross-encoder p95 latency from 310 ms down to 145 ms on CPU nodes?",
+    "relevant_chunks": {
+      "release-notes-search::chunk_002": 2,
+      "hybrid-search-fusion::chunk_003": 1
+    }
+  },
+  {
+    "query_id": "q08",
+    "category": "semantic",
+    "query": "Why do bi-encoder embeddings struggle when users search for SKUs or CLI flags?",
+    "relevant_chunks": {
+      "hybrid-search-fusion::chunk_000": 2
+    }
+  },
+  {
+    "query_id": "q09",
+    "category": "precision_distractor",
+    "query": "At what payload size does Starlette switch multipart file uploads from RAM to temp disk?",
+    "relevant_chunks": {
+      "fastapi-production::chunk_001": 2
+    }
+  },
+  {
+    "query_id": "q10",
+    "category": "semantic",
+    "query": "Why does calling PyTorch directly inside an async FastAPI handler stall other concurrent users?",
+    "relevant_chunks": {
+      "fastapi-production::chunk_000": 2
+    }
+  },
+  {
+    "query_id": "q11",
+    "category": "semantic",
+    "query": "How do we stop Kubernetes readiness checks from timing out while ML weights load on boot?",
+    "relevant_chunks": {
+      "fastapi-production::chunk_002": 2,
+      "kubernetes-runbook::chunk_000": 1
+    }
+  },
+  {
+    "query_id": "q12",
+    "category": "lexical",
+    "query": "HTTP 429 Retry-After full jitter backoff",
+    "relevant_chunks": {
+      "fastapi-production::chunk_003": 2
+    }
+  },
+  {
+    "query_id": "q13",
+    "category": "semantic",
+    "query": "Why did cluster node drains hang indefinitely during upgrades when we protected 100% of pods?",
+    "relevant_chunks": {
+      "kubernetes-runbook::chunk_001": 2
+    }
+  },
+  {
+    "query_id": "q14",
+    "category": "lexical",
+    "query": "Exit Code 137 OOMKilled OMP_NUM_THREADS TOKENIZERS_PARALLELISM",
+    "relevant_chunks": {
+      "kubernetes-runbook::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q15",
+    "category": "semantic",
+    "query": "Why is CPU percentage a bad autoscaling trigger for vector search pods and what should replace it?",
+    "relevant_chunks": {
+      "kubernetes-runbook::chunk_003": 2
+    }
+  },
+  {
+    "query_id": "q16",
+    "category": "semantic",
+    "query": "How can we stop hundreds of callers from hammering Postgres simultaneously right as a hot cache entry expires?",
+    "relevant_chunks": {
+      "distributed-caching::chunk_001": 2,
+      "distributed-caching::chunk_002": 1
+    }
+  },
+  {
+    "query_id": "q17",
+    "category": "precision_distractor",
+    "query": "How can workers refresh hot cache keys before TTL expiry without using distributed locks?",
+    "relevant_chunks": {
+      "distributed-caching::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q18",
+    "category": "semantic",
+    "query": "How do we defend Postgres against attackers spamming lookups for document IDs that do not exist?",
+    "relevant_chunks": {
+      "distributed-caching::chunk_003": 2
+    }
+  },
+  {
+    "query_id": "q19",
+    "category": "semantic",
+    "query": "Why is OAuth Implicit Flow banned for browser SPAs and what replaces it?",
+    "relevant_chunks": {
+      "auth-security::chunk_001": 2
+    }
+  },
+  {
+    "query_id": "q20",
+    "category": "precision_distractor",
+    "query": "How do we block cloud metadata IP 169.254.169.254 when ingesting documents from user-supplied URLs?",
+    "relevant_chunks": {
+      "auth-security::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q21",
+    "category": "lexical",
+    "query": "X-Signature-256 hmac.compare_digest 300 seconds",
+    "relevant_chunks": {
+      "auth-security::chunk_003": 2
+    }
+  },
+  {
+    "query_id": "q22",
+    "category": "semantic",
+    "query": "What fixes short config chunks that lack the document subject name in their body text?",
+    "relevant_chunks": {
+      "chunking-strategies::chunk_001": 2
+    }
+  },
+  {
+    "query_id": "q23",
+    "category": "precision_distractor",
+    "query": "Why retrieve on small 250-token chunks and then swap in larger 1200-token windows for the LLM?",
+    "relevant_chunks": {
+      "chunking-strategies::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q24",
+    "category": "precision_distractor",
+    "query": "Which metric scores graded relevance across every position in top K rather than only the first match?",
+    "relevant_chunks": {
+      "rag-evaluation-metrics::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q25",
+    "category": "semantic",
+    "query": "Why do session-level Postgres settings leak across tenants behind PgBouncer?",
+    "relevant_chunks": {
+      "postgres-pooling::chunk_000": 2
+    }
+  },
+  {
+    "query_id": "q26",
+    "category": "precision_distractor",
+    "query": "Why does inserting 50,000 embeddings in one Postgres transaction bloat HNSW pages?",
+    "relevant_chunks": {
+      "postgres-pooling::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q27",
+    "category": "semantic",
+    "query": "How do we stop malicious instructions hidden inside indexed Markdown from hijacking the LLM?",
+    "relevant_chunks": {
+      "llm-guardrails::chunk_001": 2
+    }
+  },
+  {
+    "query_id": "q28",
+    "category": "precision_distractor",
+    "query": "At what logit threshold should the RAG answer generator abstain when cross-encoder confidence is low?",
+    "relevant_chunks": {
+      "llm-guardrails::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q29",
+    "category": "lexical",
+    "query": "INC-2041 Recall@5 0.62 deployment v2.18.0",
+    "relevant_chunks": {
+      "incident-inc-2041::chunk_000": 2,
+      "incident-inc-2041::chunk_001": 1
+    }
+  },
+  {
+    "query_id": "q30",
+    "category": "lexical",
+    "query": "CROSSSLOT Keys in request don't hash to the same slot",
+    "relevant_chunks": {
+      "redis-rate-limiting::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q31",
+    "category": "precision_distractor",
+    "query": "Which Redis eviction policy keeps durable session keys safe while dropping TTL cache entries?",
+    "relevant_chunks": {
+      "redis-rate-limiting::chunk_001": 2
+    }
+  },
+  {
+    "query_id": "q32",
+    "category": "semantic",
+    "query": "Why does Kubernetes default DNS search path config multiply external API lookup latency?",
+    "relevant_chunks": {
+      "container-networking-dns::chunk_000": 2
+    }
+  },
+  {
+    "query_id": "q33",
+    "category": "precision_distractor",
+    "query": "Why did SQL searches for NOT IN fail when English stopwords were stripped?",
+    "relevant_chunks": {
+      "bm25-tokenization::chunk_002": 2
+    }
+  },
+  {
+    "query_id": "q34",
+    "category": "semantic",
+    "query": "How do we rebuild a degraded Postgres HNSW vector index online without blocking reads?",
+    "relevant_chunks": {
+      "postgres-vacuum-maintenance::chunk_001": 2
+    }
+  },
+  {
+    "query_id": "q35",
+    "category": "precision_distractor",
+    "query": "Why do Python ML pods suffer erratic 100ms latency spikes when node CPU still looks idle?",
+    "relevant_chunks": {
+      "kubernetes-cpu-memory::chunk_000": 2
+    }
+  },
+  {
+    "query_id": "q36",
+    "category": "semantic",
+    "query": "What should our search API do during traffic spikes if cross-encoder CPU queues exceed 250 ms?",
+    "relevant_chunks": {
+      "load-shedding-degradation::chunk_001": 2
+    }
+  }
+]

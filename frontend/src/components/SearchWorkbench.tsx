@@ -10,6 +10,7 @@ import {
   ClockCounterClockwise,
   Command,
   Copy,
+  Cube,
   DownloadSimple,
   Eye,
   Funnel,
@@ -33,6 +34,7 @@ import type {
   SearchResponse,
 } from "../types";
 import { RichText } from "./RichText";
+import { VectorSpace3D } from "./VectorSpace3D";
 
 const PRESET_QUERIES = [
   {
@@ -243,6 +245,7 @@ export function SearchWorkbench({
   onInspectDoc,
   onNotify,
   onParamsChange,
+  onCompareUpdated,
 }: {
   externalQuery?: string | null;
   onConsumeExternalQuery?: () => void;
@@ -256,6 +259,7 @@ export function SearchWorkbench({
     denseWeight: number;
     category: string;
   }) => void;
+  onCompareUpdated?: (cmp: CompareResponse) => void;
 }) {
   const [query, setQuery] = useState(PRESET_QUERIES[0].query);
   const [viewMode, setViewMode] = useState<ViewMode>("compare");
@@ -269,6 +273,7 @@ export function SearchWorkbench({
   const [category, setCategory] = useState("");
   const [categories, setCategories] = useState<Record<string, number>>({});
   const [showTuning, setShowTuning] = useState(false);
+  const [show3DInline, setShow3DInline] = useState(false);
   const [showContextPreview, setShowContextPreview] = useState(false);
 
   const [loading, setLoading] = useState(false);
@@ -364,6 +369,7 @@ export function SearchWorkbench({
           }),
         ]);
         setCompareData(cmp);
+        onCompareUpdated?.(cmp);
         setSingleData(null);
         setAnswerData(ans);
       } else {
@@ -529,6 +535,19 @@ export function SearchWorkbench({
             >
               <SlidersHorizontal size={16} />
               Tuning
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShow3DInline((v) => !v)}
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-3 text-sm font-medium transition active:translate-y-[1px] ${
+                show3DInline
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <Cube size={16} />
+              3D
             </button>
 
             <button
@@ -820,6 +839,16 @@ export function SearchWorkbench({
           <WarningCircle size={18} className="shrink-0" />
           <span>{error}</span>
         </div>
+      )}
+
+      {show3DInline && (
+        <VectorSpace3D
+          query={compareData?.query ?? singleData?.query ?? query}
+          beforeChunks={compareData?.before_rerank ?? []}
+          afterChunks={compareData?.after_rerank ?? singleData?.results ?? []}
+          heightClass="h-[400px]"
+          onInspectDoc={onInspectDoc}
+        />
       )}
 
       {/* Grounded RAG Answer */}

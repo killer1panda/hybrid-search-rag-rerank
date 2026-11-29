@@ -136,6 +136,13 @@ def test_api_endpoints_end_to_end(tmp_path: Path) -> None:
         assert client.get("/metrics/json").status_code == 200
         assert client.get("/benchmarks").status_code == 200
 
+        r_proj = client.get("/corpus/projection?query=X-Signature-256")
+        assert r_proj.status_code == 200
+        proj = r_proj.json()
+        assert len(proj["points"]) == 2
+        assert "x" in proj["points"][0] and "y" in proj["points"][0] and "z" in proj["points"][0]
+        assert proj["query_point"] is not None
+
         r_del = client.delete("/documents/auth-1")
         assert r_del.status_code == 200
         assert r_del.json()["chunks_removed"] == 1

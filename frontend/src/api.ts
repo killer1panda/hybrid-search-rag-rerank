@@ -1,6 +1,7 @@
 import type {
   BenchmarkReport,
   CompareResponse,
+  CorpusProjection3D,
   DeleteDocumentResponse,
   DocumentDetail,
   DocumentSummary,
@@ -54,6 +55,12 @@ export const api = {
   history: (limit = 12) => requestJson<QueryHistoryItem[]>(`/history?limit=${limit}`),
   clearHistory: () => requestJson<{ status: string }>("/history", { method: "DELETE" }),
   metricsJson: () => requestJson<MetricsJson>("/metrics/json"),
+  corpusProjection: (query?: string) =>
+    requestJson<CorpusProjection3D>(
+      query && query.trim()
+        ? `/corpus/projection?query=${encodeURIComponent(query.trim())}`
+        : "/corpus/projection"
+    ),
 
   search: (params: {
     query: string;

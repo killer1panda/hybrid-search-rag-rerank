@@ -21,6 +21,8 @@ class VectorStore(Protocol):
 
     def count(self) -> int: ...
 
+    def get_all_embeddings(self) -> tuple[list[str], list[list[float]]]: ...
+
     def search(
         self,
         query_embedding: list[float],
@@ -122,6 +124,18 @@ class ChromaVectorStore:
     def count(self) -> int:
         with self._lock:
             return int(self._collection.count())
+
+    def get_all_embeddings(self) -> tuple[list[str], list[list[float]]]:
+        with self._lock:
+            if self._collection.count() == 0:
+                return [], []
+            raw = self._collection.get(include=["embeddings"])
+            ids = list(raw.get("ids") or [])
+            embs = raw.get("embeddings")
+            if embs is None:
+                return [], []
+            vectors = [list(map(float, v)) for v in embs]
+            return ids, vectors
 
     def search(
         self,
@@ -288,6 +302,14 @@ class PgVectorStore:
             cur.execute("SELECT COUNT(*) FROM document_chunks;")
             row = cur.fetchone()
             return int(row[0]) if row else 0
+
+    def get_all_embeddings(self) -> tuple[list[str], list[list[float]]]:
+        with self._connect(autocommit=True) as conn, conn.cursor() as cur:
+            cur.execute("SELECT chunk_id, embedding FROM document_chunks ORDER BY chunk_id;")
+            rows = cur.fetchall()
+        ids = [str(r[0]) for r in rows]
+        vecs = [list(map(float, r[1])) for r in rows]
+        return ids, vecs
 
     def _build_filter_sql(self, filters: dict[str, Any] | None) -> tuple[str, list[Any]]:
         if not filters:

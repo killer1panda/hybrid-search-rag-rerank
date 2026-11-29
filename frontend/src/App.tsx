@@ -4,6 +4,7 @@ import {
   ChartBar,
   CheckCircle,
   Code,
+  Cube,
   Database,
   Keyboard,
   MagnifyingGlass,
@@ -18,12 +19,14 @@ import { BenchmarksView } from "./components/BenchmarksView";
 import { CorpusView } from "./components/CorpusView";
 import { DocumentInspectorDrawer } from "./components/DocumentInspectorDrawer";
 import { SearchWorkbench } from "./components/SearchWorkbench";
-import type { FusionMethod, HealthResponse } from "./types";
+import { VectorSpace3D } from "./components/VectorSpace3D";
+import type { CompareResponse, FusionMethod, HealthResponse } from "./types";
 
-type NavTab = "workbench" | "benchmarks" | "corpus" | "api";
+type NavTab = "workbench" | "manifold" | "benchmarks" | "corpus" | "api";
 
 const NAV_ITEMS: { id: NavTab; label: string; icon: typeof MagnifyingGlass }[] = [
   { id: "workbench", label: "Search Lab", icon: MagnifyingGlass },
+  { id: "manifold", label: "3D Manifold", icon: Cube },
   { id: "benchmarks", label: "Benchmarks", icon: ChartBar },
   { id: "corpus", label: "Corpus & Ingest", icon: Database },
   { id: "api", label: "API & SDK", icon: Code },
@@ -41,6 +44,7 @@ export default function App() {
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [inspectorDocId, setInspectorDocId] = useState<string | null>(null);
   const [externalQuery, setExternalQuery] = useState<string | null>(null);
+  const [latestCompare, setLatestCompare] = useState<CompareResponse | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [lastParams, setLastParams] = useState<{
@@ -100,22 +104,25 @@ export default function App() {
       if (inEditable) return;
 
       if (e.key === "1") setActiveTab("workbench");
-      else if (e.key === "2") setActiveTab("benchmarks");
-      else if (e.key === "3") setActiveTab("corpus");
-      else if (e.key === "4") setActiveTab("api");
+      else if (e.key === "2") setActiveTab("manifold");
+      else if (e.key === "3") setActiveTab("benchmarks");
+      else if (e.key === "4") setActiveTab("corpus");
+      else if (e.key === "5") setActiveTab("api");
       else if (e.key === "?") setShowShortcuts((v) => !v);
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
-  const openInspectorForDoc = (docId: string) => {
+  const openInspectorForDoc = useCallback((docId: string) => {
     setInspectorDocId(docId);
     setInspectorOpen(true);
-  };
+  }, []);
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="relative flex min-h-[100dvh] flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <div className="noise-overlay pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-500 focus:px-3 focus:py-1.5 focus:text-xs focus:font-semibold focus:text-zinc-950"
@@ -141,7 +148,7 @@ export default function App() {
               </div>
             </div>
 
-            <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+            <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
               {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
                 const active = activeTab === id;
                 return (
@@ -219,8 +226,8 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile navigation strip */}
-        <div className="flex gap-1 overflow-x-auto border-t border-[var(--border-hairline)] px-4 py-2 md:hidden">
+        {/* Tablet/Mobile navigation strip */}
+        <div className="flex gap-1 overflow-x-auto border-t border-[var(--border-hairline)] px-4 py-2 lg:hidden">
           {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
             const active = activeTab === id;
             return (
@@ -243,7 +250,7 @@ export default function App() {
       </header>
 
       {/* Context Header */}
-      <div className="border-b border-[var(--border-hairline)] bg-workbench-grid">
+      <div className="relative z-10 border-b border-[var(--border-hairline)] bg-workbench-grid">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-4 px-4 py-6 sm:px-6">
           <div>
             <div className="font-mono text-[11px] uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
@@ -251,6 +258,7 @@ export default function App() {
             </div>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
               {activeTab === "workbench" && "Hybrid Search & Cross-Encoder Rerank Lab"}
+              {activeTab === "manifold" && "3D Vector Embedding & Rerank Manifold"}
               {activeTab === "benchmarks" && "Recall@K & MRR Evaluation Benchmarks"}
               {activeTab === "corpus" && "Corpus Inventory & Live Ingestion"}
               {activeTab === "api" && "REST API & Python SDK Reference"}
@@ -269,7 +277,10 @@ export default function App() {
       </div>
 
       {/* Main Content */}
-      <main id="main-content" className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6">
+      <main
+        id="main-content"
+        className="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6"
+      >
         {activeTab === "workbench" && (
           <SearchWorkbench
             externalQuery={externalQuery}
@@ -277,6 +288,16 @@ export default function App() {
             onInspectDoc={openInspectorForDoc}
             onNotify={notify}
             onParamsChange={setLastParams}
+            onCompareUpdated={setLatestCompare}
+          />
+        )}
+        {activeTab === "manifold" && (
+          <VectorSpace3D
+            query={latestCompare?.query ?? lastParams.query}
+            beforeChunks={latestCompare?.before_rerank ?? []}
+            afterChunks={latestCompare?.after_rerank ?? []}
+            heightClass="h-[600px]"
+            onInspectDoc={openInspectorForDoc}
           />
         )}
         {activeTab === "benchmarks" && <BenchmarksView onNotify={notify} />}
@@ -291,7 +312,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+      <footer className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-xs text-[var(--text-muted)] sm:px-6">
           <span className="font-mono">
             RerankLab v0.2.0 · BM25 + {health?.vector_backend ?? "chroma"} + Cross-Encoder
@@ -329,7 +350,7 @@ export default function App() {
 
       {/* Keyboard Shortcuts Popover */}
       {showShortcuts && (
-        <div className="fixed bottom-14 right-6 z-50 w-64 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-xl">
+        <div className="surface-glass fixed bottom-14 right-6 z-50 w-64 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4">
           <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[var(--text-primary)]">
             <span>Keyboard Shortcuts</span>
             <button
@@ -348,7 +369,7 @@ export default function App() {
             </li>
             <li className="flex justify-between">
               <span>Switch Tabs</span>
-              <span className="text-[var(--text-primary)]">1 · 2 · 3 · 4</span>
+              <span className="text-[var(--text-primary)]">1 · 2 · 3 · 4 · 5</span>
             </li>
             <li className="flex justify-between">
               <span>Close Drawer</span>

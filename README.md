@@ -26,7 +26,8 @@ flowchart LR
 - **FastAPI Backend & Security**:
   - TTL + LRU query cache, Prometheus `/metrics` & `/metrics/json`, `/history` query audit log, `X-Request-ID`, PII log redaction, sliding-window rate limiting (`429` + `Retry-After`), optional Bearer API key auth, streaming multipart `/ingest/file`, and SSRF-guarded `/ingest/url`.
 - **SaaS Workbench UI (`RerankLab`)**:
-  - **Search Lab** (Before vs. After diff, 5-mode switcher, latency waterfall, XML context viewer, trace JSON export)
+  - **Search Lab** (Before vs. After diff, 5-mode switcher, latency waterfall, XML context viewer, inline 3D toggle, trace JSON export)
+  - **3D Manifold** (Interactive Three.js WebGL SVD/PCA embedding space with live query beacon, Stage-1 RRF vs. Stage-2 Rerank trajectory beams, raycast tooltips, and click-to-inspect nodes)
   - **Benchmarks** (5-pipeline grouped comparison, `Win/Tie/Loss`, live re-evaluation, CSV export, weight sweep)
   - **Corpus & Ingest** (Markdown / File / Public URL ingestion, category chips, sortable inventory, delete confirmation)
   - **Document & Chunk Inspector Drawer** (clickable header status pill listing all documents & parsed chunks)

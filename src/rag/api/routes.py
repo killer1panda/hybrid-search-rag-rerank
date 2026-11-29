@@ -91,6 +91,15 @@ def list_categories(request: Request) -> dict[str, int]:
     return _get_pipeline(request).get_categories()
 
 
+@router.get("/corpus/projection", tags=["observability"])
+def get_corpus_projection(
+    request: Request,
+    query: str | None = Query(default=None, max_length=2000),
+) -> dict[str, Any]:
+    """Return 3D SVD/PCA coordinates of indexed chunks and an optional live query vector."""
+    return _get_pipeline(request).project_corpus_3d(query=query)
+
+
 @router.get("/documents", tags=["ingestion"])
 def list_documents(request: Request) -> list[dict[str, Any]]:
     """List all currently indexed documents and their chunk counts."""

@@ -6,6 +6,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from rag.bm25_index import BM25Index
 from rag.chunking import chunk_document, compute_content_hash, load_corpus_directory, slugify
 from rag.config import Settings, get_settings
@@ -191,6 +193,73 @@ class HybridRAGPipeline:
     def get_categories(self) -> dict[str, int]:
         """Return category document counts."""
         return self.bm25_index.get_categories()
+
+    def project_corpus_3d(self, query: str | None = None) -> dict[str, Any]:
+        """Compute deterministic 3D PCA coordinates for all indexed chunks and an optional query."""
+        ids, vectors = self.vector_store.get_all_embeddings()
+        if not ids or not vectors:
+            return {"points": [], "query_point": None, "explained_variance_ratio": [0.0, 0.0, 0.0]}
+
+        chunk_lookup = {c.chunk_id: c for c in self.bm25_index._chunks}
+        matrix = np.asarray(vectors, dtype=np.float64)
+        mean_vec = matrix.mean(axis=0)
+        centered = matrix - mean_vec
+
+        if centered.shape[0] >= 3:
+            _, svals, vt = np.linalg.svd(centered, full_matrices=False)
+            components = vt[:3].T
+            total_var = float(np.sum(svals**2)) or 1.0
+            explained = [
+                round(float(svals[i] ** 2 / total_var), 4) if i < len(svals) else 0.0
+                for i in range(3)
+            ]
+        else:
+            components = np.eye(centered.shape[1], 3, dtype=np.float64)
+            explained = [1.0, 0.0, 0.0]
+
+        coords = centered @ components
+        if coords.shape[1] < 3:
+            coords = np.pad(coords, ((0, 0), (0, 3 - coords.shape[1])))
+
+        scale = float(np.max(np.abs(coords))) or 1.0
+        target_extent = 7.5
+        norm_coords = (coords / scale) * target_extent
+
+        points: list[dict[str, Any]] = []
+        for idx, cid in enumerate(ids):
+            chunk = chunk_lookup.get(cid)
+            if chunk is None:
+                continue
+            points.append(
+                {
+                    "chunk_id": cid,
+                    "doc_id": chunk.doc_id,
+                    "title": chunk.title,
+                    "section": chunk.section,
+                    "category": str(chunk.metadata.get("category", "general")),
+                    "x": round(float(norm_coords[idx, 0]), 4),
+                    "y": round(float(norm_coords[idx, 1]), 4),
+                    "z": round(float(norm_coords[idx, 2]), 4),
+                }
+            )
+
+        query_point = None
+        if query and query.strip():
+            q_vec = np.asarray(self.embedder.embed_query(query.strip()), dtype=np.float64)
+            q_proj = ((q_vec - mean_vec) @ components) / scale * target_extent
+            if len(q_proj) < 3:
+                q_proj = np.pad(q_proj, (0, 3 - len(q_proj)))
+            query_point = {
+                "x": round(float(q_proj[0]), 4),
+                "y": round(float(q_proj[1]), 4),
+                "z": round(float(q_proj[2]), 4),
+            }
+
+        return {
+            "points": points,
+            "query_point": query_point,
+            "explained_variance_ratio": explained,
+        }
 
     def get_document(self, doc_id: str) -> dict[str, Any] | None:
         """Return metadata and ordered chunks for a single indexed document."""

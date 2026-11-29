@@ -215,7 +215,7 @@ export function BenchmarksView({ onNotify }: { onNotify?: (msg: string) => void 
           return (
             <div
               key={key}
-              className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
+              className="kpi-lift surface-glass rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
             >
               <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                 <span>{label}</span>

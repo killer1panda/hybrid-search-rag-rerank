@@ -215,3 +215,20 @@ export interface MetricsJson {
   };
   index: Record<string, unknown>;
 }
+
+export interface ProjectionPoint3D {
+  chunk_id: string;
+  doc_id: string;
+  title: string;
+  section: string;
+  category: string;
+  x: number;
+  y: number;
+  z: number;
+}
+
+export interface CorpusProjection3D {
+  points: ProjectionPoint3D[];
+  query_point: { x: number; y: number; z: number } | null;
+  explained_variance_ratio: [number, number, number];
+}
